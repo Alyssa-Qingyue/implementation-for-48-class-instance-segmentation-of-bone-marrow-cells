@@ -1,0 +1,2166 @@
+[12/19 06:00:19] detectron2 INFO: Rank of current process: 1. World size: 2
+[12/19 06:00:20] detectron2 INFO: Environment info:
+-------------------------------  -------------------------------------------------------------------------------------------
+sys.platform                     linux
+Python                           3.10.0 (default, Mar  3 2022, 09:58:08) [GCC 7.5.0]
+numpy                            2.1.2
+detectron2                       0.6 @/root/code/qingyue_chen/detectron2/detectron2
+Compiler                         GCC 11.4
+CUDA compiler                    CUDA 12.4
+detectron2 arch flags            8.9
+DETECTRON2_ENV_MODULE            <not set>
+PyTorch                          2.5.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch
+PyTorch debug build              False
+torch._C._GLIBCXX_USE_CXX11_ABI  False
+GPU available                    Yes
+GPU 0,1                          NVIDIA GeForce RTX 4090 (arch=8.9)
+Driver version                   550.127.05
+CUDA_HOME                        /usr/local/cuda-12.4
+Pillow                           11.3.0
+torchvision                      0.20.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torchvision
+torchvision arch flags           5.0, 6.0, 7.0, 7.5, 8.0, 8.6, 9.0
+fvcore                           0.1.5.post20221221
+iopath                           0.1.9
+cv2                              4.12.0
+-------------------------------  -------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 90.1  (built against CUDA 12.4)
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.5.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+[12/19 06:00:20] detectron2 INFO: Command line arguments: Namespace(config_file='/root/code/qingyue_chen/Mask2Former/my_data/bone_cell_m2f_fold3.yaml', resume=False, eval_only=False, num_gpus=2, num_machines=1, machine_rank=0, dist_url='tcp://127.0.0.1:49152', opts=['MODEL.MASK_FORMER.CLASS_WEIGHTS_PATH', '/root/code/qingyue_chen/Mask2Former/my_data/weights/fold3.npy', 'OUTPUT_DIR', '/root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3'])
+[12/19 06:00:20] detectron2 INFO: Contents of args.config_file=/root/code/qingyue_chen/Mask2Former/my_data/bone_cell_m2f_fold3.yaml:
+[38;5;245m# 1) 继承官方 COCO instance-segmentation 的 base 配置[39m
+[38;5;204m_BASE_[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/Base-COCO-InstanceSegmentation.yaml[39m[38;5;186m"[39m
+
+[38;5;204mMODEL[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;245m# 2) 使用你自己的预训练权重（R101 对应的 Mask2Former 权重）[39m
+[38;5;15m  [39m[38;5;204mWEIGHTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/model_final_eba159.pkl[39m[38;5;186m"[39m
+
+[38;5;15m  [39m[38;5;245m# 3) 指定使用 MaskFormer meta-architecture（你之前已经在用）[39m
+[38;5;15m  [39m[38;5;204mMETA_ARCHITECTURE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mMaskFormer[39m[38;5;186m"[39m
+
+[38;5;15m  [39m[38;5;245m# 4) backbone 改为 ResNet-101[39m
+[38;5;15m  [39m[38;5;204mRESNETS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mDEPTH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m101[39m
+[38;5;15m    [39m[38;5;245m# 其它字段（STEM_OUT_CHANNELS, OUT_FEATURES 等）沿用 base 即可[39m
+
+[38;5;15m  [39m[38;5;245m# 5) Mask2Former 头部配置（保持你原来的设置）[39m
+[38;5;15m  [39m[38;5;204mSEM_SEG_HEAD[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mMaskFormerHead[39m[38;5;186m"[39m
+[38;5;15m    [39m[38;5;204mIGNORE_VALUE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m255[39m
+[38;5;15m    [39m[38;5;204mNUM_CLASSES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m49[39m[38;5;15m          [39m[38;5;245m# 注意：保持与你的数据集类别数一致[39m
+[38;5;15m    [39m[38;5;204mLOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mCONVS_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mMASK_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mGN[39m[38;5;186m"[39m
+[38;5;15m    [39m[38;5;245m# pixel decoder[39m
+[38;5;15m    [39m[38;5;204mPIXEL_DECODER_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mMSDeformAttnPixelDecoder[39m[38;5;186m"[39m
+[38;5;15m    [39m[38;5;204mIN_FEATURES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;186m"[39m[38;5;186mres2[39m[38;5;186m"[39m[38;5;15m,[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mres3[39m[38;5;186m"[39m[38;5;15m,[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mres4[39m[38;5;186m"[39m[38;5;15m,[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mres5[39m[38;5;186m"[39m[38;5;15m][39m
+[38;5;15m    [39m[38;5;204mDEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;186m"[39m[38;5;186mres3[39m[38;5;186m"[39m[38;5;15m,[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mres4[39m[38;5;186m"[39m[38;5;15m,[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mres5[39m[38;5;186m"[39m[38;5;15m][39m
+[38;5;15m    [39m[38;5;204mCOMMON_STRIDE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m    [39m[38;5;204mTRANSFORMER_ENC_LAYERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m6[39m
+
+[38;5;15m  [39m[38;5;204mMASK_FORMER[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mTRANSFORMER_DECODER_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mMultiScaleMaskedTransformerDecoder[39m[38;5;186m"[39m
+[38;5;15m    [39m[38;5;204mTRANSFORMER_IN_FEATURE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mmulti_scale_pixel_decoder[39m[38;5;186m"[39m
+[38;5;15m    [39m[38;5;204mDEEP_SUPERVISION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mTrue[39m
+[38;5;15m    [39m[38;5;204mNO_OBJECT_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m    [39m[38;5;204mCLASS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m    [39m[38;5;204mMASK_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m5.0[39m
+[38;5;15m    [39m[38;5;204mDICE_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m5.0[39m
+[38;5;15m    [39m[38;5;204mHIDDEN_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mNUM_OBJECT_QUERIES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m100[39m
+[38;5;15m    [39m[38;5;204mNHEADS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m8[39m
+[38;5;15m    [39m[38;5;204mDROPOUT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m    [39m[38;5;204mDIM_FEEDFORWARD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2048[39m
+[38;5;15m    [39m[38;5;204mENC_LAYERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mPRE_NORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mFalse[39m
+[38;5;15m    [39m[38;5;204mENFORCE_INPUT_PROJ[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mFalse[39m
+[38;5;15m    [39m[38;5;204mSIZE_DIVISIBILITY[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m32[39m
+[38;5;15m    [39m[38;5;204mDEC_LAYERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m10[39m[38;5;15m   [39m[38;5;245m# 9 decoder layers + 1 for auxiliary loss[39m
+[38;5;15m    [39m[38;5;204mTRAIN_NUM_POINTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m12544[39m
+[38;5;15m    [39m[38;5;204mOVERSAMPLE_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m3.0[39m
+[38;5;15m    [39m[38;5;204mIMPORTANCE_SAMPLE_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.75[39m
+[38;5;15m    [39m[38;5;204mTEST[39m[38;5;15m:[39m
+[38;5;15m      [39m[38;5;204mSEMANTIC_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mFalse[39m
+[38;5;15m      [39m[38;5;204mINSTANCE_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mTrue[39m
+[38;5;15m      [39m[38;5;204mPANOPTIC_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mFalse[39m
+[38;5;15m      [39m[38;5;204mOVERLAP_THRESHOLD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.8[39m
+[38;5;15m      [39m[38;5;204mOBJECT_MASK_THRESHOLD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.8[39m
+[38;5;15m    [39m[38;5;204mCLASS_WEIGHTS_PATH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186m"[39m[38;5;15m [39m
+[38;5;245m# 6) 五折中的 fold1 数据集[39m
+[38;5;204mDATASETS[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mTRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m("bonecell_train_fold3",)[39m
+[38;5;15m  [39m[38;5;204mTEST[39m[38;5;15m:[39m[38;5;15m  [39m[38;5;141m("bonecell_val_fold3",)[39m
+
+[38;5;245m# 7) 训练超参数：batch size = 16，总共约 80 个 epoch[39m
+[38;5;204mSOLVER[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mIMS_PER_BATCH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m16[39m[38;5;15m         [39m[38;5;245m# 总 batch size（2 张 GPU 时每卡 8）[39m
+[38;5;15m  [39m[38;5;204mBASE_LR[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0001[39m[38;5;15m           [39m[38;5;245m# 可沿用原值，如需更大学习率可以再调[39m
+[38;5;15m  [39m[38;5;204mMAX_ITER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m12000[39m[38;5;15m           [39m[38;5;245m# ≈ 80 epochs （2000 / 16 = 125 iter/epoch）[39m
+[38;5;15m  [39m[38;5;204mSTEPS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m(7500,[39m[38;5;141m [39m[38;5;141m9000)[39m[38;5;15m       [39m[38;5;245m# 学习率衰减点，大约在 60% 和 90% epoch 时[39m
+[38;5;15m  [39m[38;5;204mWARMUP_FACTOR[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m  [39m[38;5;204mWARMUP_ITERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m10[39m
+[38;5;15m  [39m[38;5;204mWEIGHT_DECAY[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.05[39m
+[38;5;15m  [39m[38;5;204mOPTIMIZER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mADAMW[39m[38;5;186m"[39m
+[38;5;15m  [39m[38;5;204mBACKBONE_MULTIPLIER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m  [39m[38;5;204mCLIP_GRADIENTS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mTrue[39m
+[38;5;15m    [39m[38;5;204mCLIP_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mfull_model[39m[38;5;186m"[39m
+[38;5;15m    [39m[38;5;204mCLIP_VALUE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.01[39m
+[38;5;15m    [39m[38;5;204mNORM_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m  [39m[38;5;204mAMP[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mTrue[39m
+
+[38;5;245m# 8) 其余基本保持不变；如需也可以在子配置里显式写 INPUT / TEST / DATALOADER[39m
+[38;5;245m# INPUT:[39m
+[38;5;245m#   IMAGE_SIZE: 1024[39m
+[38;5;245m#   MIN_SCALE: 0.1[39m
+[38;5;245m#   MAX_SCALE: 2.0[39m
+[38;5;245m#   FORMAT: "RGB"[39m
+[38;5;245m#   DATASET_MAPPER_NAME: "coco_instance_lsj"[39m
+[38;5;245m#[39m
+[38;5;245m# TEST:[39m
+[38;5;245m#   EVAL_PERIOD: 5000[39m
+[38;5;245m#[39m
+[38;5;245m# DATALOADER:[39m
+[38;5;245m#   FILTER_EMPTY_ANNOTATIONS: True[39m
+[38;5;245m#   NUM_WORKERS: 4[39m
+[38;5;245m#[39m
+[38;5;245m# VERSION: 2[39m
+
+[12/19 06:00:20] detectron2.utils.env INFO: Using a generated random seed 20894515
+[12/19 06:00:20] detectron2.engine.defaults INFO: Model:
+MaskFormer(
+  (backbone): ResNet(
+    (stem): BasicStem(
+      (conv1): Conv2d(
+        3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+        (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+      )
+    )
+    (res2): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+      )
+    )
+    (res3): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+      (3): BottleneckBlock(
+        (conv1): Conv2d(
+          512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+    )
+    (res4): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (3): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (4): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (5): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (6): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (7): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (8): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (9): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (10): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (11): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (12): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (13): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (14): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (15): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (16): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (17): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (18): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (19): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (20): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (21): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (22): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+    )
+    (res5): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+      )
+    )
+  )
+  (sem_seg_head): MaskFormerHead(
+    (pixel_decoder): MSDeformAttnPixelDecoder(
+      (input_proj): ModuleList(
+        (0): Sequential(
+          (0): Conv2d(2048, 256, kernel_size=(1, 1), stride=(1, 1))
+          (1): GroupNorm(32, 256, eps=1e-05, affine=True)
+        )
+        (1): Sequential(
+          (0): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1))
+          (1): GroupNorm(32, 256, eps=1e-05, affine=True)
+        )
+        (2): Sequential(
+          (0): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+          (1): GroupNorm(32, 256, eps=1e-05, affine=True)
+        )
+      )
+      (transformer): MSDeformAttnTransformerEncoderOnly(
+        (encoder): MSDeformAttnTransformerEncoder(
+          (layers): ModuleList(
+            (0-5): 6 x MSDeformAttnTransformerEncoderLayer(
+              (self_attn): MSDeformAttn(
+                (sampling_offsets): Linear(in_features=256, out_features=192, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=96, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+              (dropout1): Dropout(p=0.0, inplace=False)
+              (norm1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (linear1): Linear(in_features=256, out_features=1024, bias=True)
+              (dropout2): Dropout(p=0.0, inplace=False)
+              (linear2): Linear(in_features=1024, out_features=256, bias=True)
+              (dropout3): Dropout(p=0.0, inplace=False)
+              (norm2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+        )
+      )
+      (pe_layer): Positional encoding PositionEmbeddingSine
+          num_pos_feats: 128
+          temperature: 10000
+          normalize: True
+          scale: 6.283185307179586
+      (mask_features): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1))
+      (adapter_1): Conv2d(
+        256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): GroupNorm(32, 256, eps=1e-05, affine=True)
+      )
+      (layer_1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): GroupNorm(32, 256, eps=1e-05, affine=True)
+      )
+    )
+    (predictor): MultiScaleMaskedTransformerDecoder(
+      (pe_layer): Positional encoding PositionEmbeddingSine
+          num_pos_feats: 128
+          temperature: 10000
+          normalize: True
+          scale: 6.283185307179586
+      (transformer_self_attention_layers): ModuleList(
+        (0-8): 9 x SelfAttentionLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+          )
+          (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (transformer_cross_attention_layers): ModuleList(
+        (0-8): 9 x CrossAttentionLayer(
+          (multihead_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+          )
+          (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (transformer_ffn_layers): ModuleList(
+        (0-8): 9 x FFNLayer(
+          (linear1): Linear(in_features=256, out_features=2048, bias=True)
+          (dropout): Dropout(p=0.0, inplace=False)
+          (linear2): Linear(in_features=2048, out_features=256, bias=True)
+          (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+      (decoder_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+      (query_feat): Embedding(100, 256)
+      (query_embed): Embedding(100, 256)
+      (level_embed): Embedding(3, 256)
+      (input_proj): ModuleList(
+        (0-2): 3 x Sequential()
+      )
+      (class_embed): Linear(in_features=256, out_features=50, bias=True)
+      (mask_embed): MLP(
+        (layers): ModuleList(
+          (0-2): 3 x Linear(in_features=256, out_features=256, bias=True)
+        )
+      )
+    )
+  )
+  (criterion): Criterion SetCriterion
+      matcher: Matcher HungarianMatcher
+          cost_class: 2.0
+          cost_mask: 5.0
+          cost_dice: 5.0
+      losses: ['labels', 'masks']
+      weight_dict: {'loss_ce': 2.0, 'loss_mask': 5.0, 'loss_dice': 5.0, 'loss_ce_0': 2.0, 'loss_mask_0': 5.0, 'loss_dice_0': 5.0, 'loss_ce_1': 2.0, 'loss_mask_1': 5.0, 'loss_dice_1': 5.0, 'loss_ce_2': 2.0, 'loss_mask_2': 5.0, 'loss_dice_2': 5.0, 'loss_ce_3': 2.0, 'loss_mask_3': 5.0, 'loss_dice_3': 5.0, 'loss_ce_4': 2.0, 'loss_mask_4': 5.0, 'loss_dice_4': 5.0, 'loss_ce_5': 2.0, 'loss_mask_5': 5.0, 'loss_dice_5': 5.0, 'loss_ce_6': 2.0, 'loss_mask_6': 5.0, 'loss_dice_6': 5.0, 'loss_ce_7': 2.0, 'loss_mask_7': 5.0, 'loss_dice_7': 5.0, 'loss_ce_8': 2.0, 'loss_mask_8': 5.0, 'loss_dice_8': 5.0}
+      num_classes: 49
+      eos_coef: 0.1
+      num_points: 12544
+      oversample_ratio: 3.0
+      importance_sample_ratio: 0.75
+)
+[12/19 06:00:20] mask2former.data.dataset_mappers.coco_instance_new_baseline_dataset_mapper INFO: [COCOInstanceNewBaselineDatasetMapper] Full TransformGens used in training: [RandomFlip(), ResizeScale(min_scale=0.1, max_scale=2.0, target_height=1024, target_width=1024), FixedSizeCrop(crop_size=(1024, 1024))]
+[12/19 06:00:21] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/19 06:00:21] detectron2.data.datasets.coco INFO: Loaded 1994 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold3/train.json
+[12/19 06:00:21] detectron2.data.build INFO: Removed 3 images with no usable annotations. 1991 images left.
+[12/19 06:00:21] detectron2.data.build INFO: Distribution of instances among all 49 categories:
+[36m|   category    | #instances   |   category    | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:-------------:|:-------------|:-------------:|:-------------|
+|   Mast cell   | 13           |   Phagocyte   | 94           | Endothelial.. | 28           |
+|  Smear cell   | 1011         | Mitotic fig.. | 85           | Degenerated.. | 885          |
+| Normal plas.. | 288          | Abnormal pl.. | 531          | Metastatic .. | 8            |
+|  Myeloblast   | 708          | Promyelocyte  | 391          |   Myelocyte   | 2122         |
+| Metamyelocyte | 1281         | Band neutro.. | 2090         | Segmented n.. | 1473         |
+| Hypersegmen.. | 1            | Dysplastic .. | 72           | Abnormal pr.. | 273          |
+| Eosinophili.. | 123          | Eosinophili.. | 88           | Eosinophili.. | 63           |
+| Eosinophili.. | 91           | Basophilic .. | 13           | Basophilic .. | 6            |
+| Basophilic .. | 2            | Basophilic .. | 11           | Abnormal eo.. | 10           |
+| Pronormoblast | 94           | Basophilic .. | 367          | Polychromat.. | 2091         |
+| Orthochroma.. | 1852         | Megaloblast.. | 42           | Megaloblast.. | 71           |
+| Megaloblast.. | 63           | Other dyspl.. | 69           |  Lymphoblast  | 829          |
+| Prolymphocyte | 198          | Mature lymp.. | 2563         | Reactive ly.. | 67           |
+| Lymphoma cell | 269          |   Monoblast   | 531          |  Promonocyte  | 106          |
+| Mature mono.. | 538          | Abnormal mo.. | 1            | Megakaryobl.. | 7            |
+| Promegakary.. | 10           | Granular me.. | 24           | Platelet-pr.. | 12           |
+| Bare nucleu.. | 3            |               |              |               |              |
+|     total     | 21568        |               |              |               |              |[0m
+[12/19 06:00:21] detectron2.data.build INFO: Using training sampler TrainingSampler
+[12/19 06:00:21] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 06:00:21] detectron2.data.common INFO: Serializing 1991 elements to byte tensors and concatenating them all ...
+[12/19 06:00:21] detectron2.data.common INFO: Serialized dataset takes 3.36 MiB
+[12/19 06:00:21] detectron2.data.build INFO: Making batched data loader with batch_size=8
+[12/19 06:00:21] detectron2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from /root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/model_final_eba159.pkl ...
+[12/19 06:00:21] fvcore.common.checkpoint INFO: [Checkpointer] Loading from /root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/model_final_eba159.pkl ...
+[12/19 06:00:21] fvcore.common.checkpoint INFO: Reading a file from 'MaskFormer Model Zoo'
+[12/19 06:00:21] mask2former.modeling.transformer_decoder.mask2former_transformer_decoder WARNING: Weight format of MultiScaleMaskedTransformerDecoder have changed! Please upgrade your models. Applying automatic conversion now ...
+[12/19 06:00:21] fvcore.common.checkpoint WARNING: Skip loading parameter 'sem_seg_head.predictor.class_embed.weight' to the model due to incompatible shapes: (81, 256) in the checkpoint but (50, 256) in the model! You might want to double check if this is expected.
+[12/19 06:00:21] fvcore.common.checkpoint WARNING: Skip loading parameter 'sem_seg_head.predictor.class_embed.bias' to the model due to incompatible shapes: (81,) in the checkpoint but (50,) in the model! You might want to double check if this is expected.
+[12/19 06:00:21] fvcore.common.checkpoint WARNING: Skip loading parameter 'criterion.empty_weight' to the model due to incompatible shapes: (81,) in the checkpoint but (50,) in the model! You might want to double check if this is expected.
+[12/19 06:00:21] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
+[34mcriterion.empty_weight[0m
+[34msem_seg_head.predictor.class_embed.{bias, weight}[0m
+[12/19 06:00:21] detectron2.engine.train_loop INFO: Starting training from iteration 0
+[12/19 07:09:44] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/19 07:09:44] detectron2.data.datasets.coco INFO: Loaded 472 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold3/test.json
+[12/19 07:09:44] detectron2.data.build INFO: Distribution of instances among all 49 categories:
+[36m|   category    | #instances   |   category    | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:-------------:|:-------------|:-------------:|:-------------|
+|   Mast cell   | 3            |   Phagocyte   | 23           | Endothelial.. | 36           |
+|  Smear cell   | 279          | Mitotic fig.. | 23           | Degenerated.. | 261          |
+| Normal plas.. | 68           | Abnormal pl.. | 57           | Metastatic .. | 0            |
+|  Myeloblast   | 431          | Promyelocyte  | 106          |   Myelocyte   | 681          |
+| Metamyelocyte | 432          | Band neutro.. | 698          | Segmented n.. | 445          |
+| Hypersegmen.. | 0            | Dysplastic .. | 4            | Abnormal pr.. | 0            |
+| Eosinophili.. | 29           | Eosinophili.. | 18           | Eosinophili.. | 10           |
+| Eosinophili.. | 19           | Basophilic .. | 1            | Basophilic .. | 0            |
+| Basophilic .. | 3            | Basophilic .. | 2            | Abnormal eo.. | 1            |
+| Pronormoblast | 18           | Basophilic .. | 92           | Polychromat.. | 578          |
+| Orthochroma.. | 576          | Megaloblast.. | 2            | Megaloblast.. | 5            |
+| Megaloblast.. | 6            | Other dyspl.. | 8            |  Lymphoblast  | 192          |
+| Prolymphocyte | 9            | Mature lymp.. | 680          | Reactive ly.. | 9            |
+| Lymphoma cell | 16           |   Monoblast   | 55           |  Promonocyte  | 0            |
+| Mature mono.. | 124          | Abnormal mo.. | 0            | Megakaryobl.. | 0            |
+| Promegakary.. | 1            | Granular me.. | 9            | Platelet-pr.. | 7            |
+| Bare nucleu.. | 2            |               |              |               |              |
+|     total     | 6019         |               |              |               |              |[0m
+[12/19 07:09:44] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[12/19 07:09:44] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 07:09:44] detectron2.data.common INFO: Serializing 472 elements to byte tensors and concatenating them all ...
+[12/19 07:09:44] detectron2.data.common INFO: Serialized dataset takes 0.92 MiB
+[12/19 07:09:44] detectron2.evaluation.evaluator INFO: Start inference on 236 batches
+[12/19 07:10:02] detectron2.evaluation.evaluator INFO: Inference done 11/236. Dataloading: 0.0009 s/iter. Inference: 0.0642 s/iter. Eval: 1.4083 s/iter. Total: 1.4734 s/iter. ETA=0:05:31
+[12/19 07:10:07] detectron2.evaluation.evaluator INFO: Inference done 15/236. Dataloading: 0.0011 s/iter. Inference: 0.0636 s/iter. Eval: 1.3599 s/iter. Total: 1.4246 s/iter. ETA=0:05:14
+[12/19 07:10:12] detectron2.evaluation.evaluator INFO: Inference done 19/236. Dataloading: 0.0011 s/iter. Inference: 0.0627 s/iter. Eval: 1.3371 s/iter. Total: 1.4010 s/iter. ETA=0:05:04
+[12/19 07:10:18] detectron2.evaluation.evaluator INFO: Inference done 23/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.3238 s/iter. Total: 1.3875 s/iter. ETA=0:04:55
+[12/19 07:10:24] detectron2.evaluation.evaluator INFO: Inference done 27/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3572 s/iter. Total: 1.4214 s/iter. ETA=0:04:57
+[12/19 07:10:31] detectron2.evaluation.evaluator INFO: Inference done 31/236. Dataloading: 0.0012 s/iter. Inference: 0.0631 s/iter. Eval: 1.3872 s/iter. Total: 1.4516 s/iter. ETA=0:04:57
+[12/19 07:10:37] detectron2.evaluation.evaluator INFO: Inference done 35/236. Dataloading: 0.0012 s/iter. Inference: 0.0634 s/iter. Eval: 1.4036 s/iter. Total: 1.4683 s/iter. ETA=0:04:55
+[12/19 07:10:42] detectron2.evaluation.evaluator INFO: Inference done 39/236. Dataloading: 0.0012 s/iter. Inference: 0.0631 s/iter. Eval: 1.3936 s/iter. Total: 1.4581 s/iter. ETA=0:04:47
+[12/19 07:10:48] detectron2.evaluation.evaluator INFO: Inference done 44/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.3625 s/iter. Total: 1.4264 s/iter. ETA=0:04:33
+[12/19 07:10:54] detectron2.evaluation.evaluator INFO: Inference done 48/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.3527 s/iter. Total: 1.4165 s/iter. ETA=0:04:26
+[12/19 07:11:00] detectron2.evaluation.evaluator INFO: Inference done 52/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.3664 s/iter. Total: 1.4304 s/iter. ETA=0:04:23
+[12/19 07:11:05] detectron2.evaluation.evaluator INFO: Inference done 56/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.3583 s/iter. Total: 1.4221 s/iter. ETA=0:04:15
+[12/19 07:11:12] detectron2.evaluation.evaluator INFO: Inference done 60/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.3675 s/iter. Total: 1.4315 s/iter. ETA=0:04:11
+[12/19 07:11:18] detectron2.evaluation.evaluator INFO: Inference done 64/236. Dataloading: 0.0012 s/iter. Inference: 0.0648 s/iter. Eval: 1.3766 s/iter. Total: 1.4428 s/iter. ETA=0:04:08
+[12/19 07:11:24] detectron2.evaluation.evaluator INFO: Inference done 69/236. Dataloading: 0.0012 s/iter. Inference: 0.0644 s/iter. Eval: 1.3591 s/iter. Total: 1.4248 s/iter. ETA=0:03:57
+[12/19 07:11:29] detectron2.evaluation.evaluator INFO: Inference done 73/236. Dataloading: 0.0012 s/iter. Inference: 0.0642 s/iter. Eval: 1.3529 s/iter. Total: 1.4184 s/iter. ETA=0:03:51
+[12/19 07:11:36] detectron2.evaluation.evaluator INFO: Inference done 77/236. Dataloading: 0.0012 s/iter. Inference: 0.0642 s/iter. Eval: 1.3637 s/iter. Total: 1.4292 s/iter. ETA=0:03:47
+[12/19 07:11:41] detectron2.evaluation.evaluator INFO: Inference done 81/236. Dataloading: 0.0012 s/iter. Inference: 0.0640 s/iter. Eval: 1.3576 s/iter. Total: 1.4229 s/iter. ETA=0:03:40
+[12/19 07:11:46] detectron2.evaluation.evaluator INFO: Inference done 84/236. Dataloading: 0.0012 s/iter. Inference: 0.0641 s/iter. Eval: 1.3716 s/iter. Total: 1.4370 s/iter. ETA=0:03:38
+[12/19 07:11:52] detectron2.evaluation.evaluator INFO: Inference done 88/236. Dataloading: 0.0012 s/iter. Inference: 0.0640 s/iter. Eval: 1.3659 s/iter. Total: 1.4312 s/iter. ETA=0:03:31
+[12/19 07:11:57] detectron2.evaluation.evaluator INFO: Inference done 92/236. Dataloading: 0.0012 s/iter. Inference: 0.0638 s/iter. Eval: 1.3611 s/iter. Total: 1.4262 s/iter. ETA=0:03:25
+[12/19 07:12:03] detectron2.evaluation.evaluator INFO: Inference done 96/236. Dataloading: 0.0012 s/iter. Inference: 0.0638 s/iter. Eval: 1.3686 s/iter. Total: 1.4338 s/iter. ETA=0:03:20
+[12/19 07:12:09] detectron2.evaluation.evaluator INFO: Inference done 100/236. Dataloading: 0.0012 s/iter. Inference: 0.0637 s/iter. Eval: 1.3642 s/iter. Total: 1.4293 s/iter. ETA=0:03:14
+[12/19 07:12:15] detectron2.evaluation.evaluator INFO: Inference done 105/236. Dataloading: 0.0012 s/iter. Inference: 0.0635 s/iter. Eval: 1.3538 s/iter. Total: 1.4186 s/iter. ETA=0:03:05
+[12/19 07:12:20] detectron2.evaluation.evaluator INFO: Inference done 108/236. Dataloading: 0.0012 s/iter. Inference: 0.0636 s/iter. Eval: 1.3654 s/iter. Total: 1.4304 s/iter. ETA=0:03:03
+[12/19 07:12:25] detectron2.evaluation.evaluator INFO: Inference done 112/236. Dataloading: 0.0012 s/iter. Inference: 0.0635 s/iter. Eval: 1.3612 s/iter. Total: 1.4260 s/iter. ETA=0:02:56
+[12/19 07:12:32] detectron2.evaluation.evaluator INFO: Inference done 117/236. Dataloading: 0.0012 s/iter. Inference: 0.0633 s/iter. Eval: 1.3523 s/iter. Total: 1.4169 s/iter. ETA=0:02:48
+[12/19 07:12:38] detectron2.evaluation.evaluator INFO: Inference done 121/236. Dataloading: 0.0012 s/iter. Inference: 0.0634 s/iter. Eval: 1.3569 s/iter. Total: 1.4216 s/iter. ETA=0:02:43
+[12/19 07:12:44] detectron2.evaluation.evaluator INFO: Inference done 126/236. Dataloading: 0.0012 s/iter. Inference: 0.0632 s/iter. Eval: 1.3488 s/iter. Total: 1.4133 s/iter. ETA=0:02:35
+[12/19 07:12:49] detectron2.evaluation.evaluator INFO: Inference done 129/236. Dataloading: 0.0012 s/iter. Inference: 0.0633 s/iter. Eval: 1.3583 s/iter. Total: 1.4229 s/iter. ETA=0:02:32
+[12/19 07:12:54] detectron2.evaluation.evaluator INFO: Inference done 134/236. Dataloading: 0.0012 s/iter. Inference: 0.0631 s/iter. Eval: 1.3434 s/iter. Total: 1.4079 s/iter. ETA=0:02:23
+[12/19 07:13:00] detectron2.evaluation.evaluator INFO: Inference done 137/236. Dataloading: 0.0012 s/iter. Inference: 0.0632 s/iter. Eval: 1.3542 s/iter. Total: 1.4187 s/iter. ETA=0:02:20
+[12/19 07:13:05] detectron2.evaluation.evaluator INFO: Inference done 142/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3404 s/iter. Total: 1.4047 s/iter. ETA=0:02:12
+[12/19 07:13:11] detectron2.evaluation.evaluator INFO: Inference done 145/236. Dataloading: 0.0012 s/iter. Inference: 0.0630 s/iter. Eval: 1.3492 s/iter. Total: 1.4136 s/iter. ETA=0:02:08
+[12/19 07:13:17] detectron2.evaluation.evaluator INFO: Inference done 150/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3432 s/iter. Total: 1.4074 s/iter. ETA=0:02:01
+[12/19 07:13:22] detectron2.evaluation.evaluator INFO: Inference done 154/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3411 s/iter. Total: 1.4053 s/iter. ETA=0:01:55
+[12/19 07:13:28] detectron2.evaluation.evaluator INFO: Inference done 158/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3396 s/iter. Total: 1.4037 s/iter. ETA=0:01:49
+[12/19 07:13:33] detectron2.evaluation.evaluator INFO: Inference done 162/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3376 s/iter. Total: 1.4017 s/iter. ETA=0:01:43
+[12/19 07:13:38] detectron2.evaluation.evaluator INFO: Inference done 165/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3455 s/iter. Total: 1.4097 s/iter. ETA=0:01:40
+[12/19 07:13:45] detectron2.evaluation.evaluator INFO: Inference done 169/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3495 s/iter. Total: 1.4138 s/iter. ETA=0:01:34
+[12/19 07:13:51] detectron2.evaluation.evaluator INFO: Inference done 174/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3440 s/iter. Total: 1.4082 s/iter. ETA=0:01:27
+[12/19 07:13:56] detectron2.evaluation.evaluator INFO: Inference done 178/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3420 s/iter. Total: 1.4061 s/iter. ETA=0:01:21
+[12/19 07:14:02] detectron2.evaluation.evaluator INFO: Inference done 181/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3502 s/iter. Total: 1.4144 s/iter. ETA=0:01:17
+[12/19 07:14:08] detectron2.evaluation.evaluator INFO: Inference done 185/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3537 s/iter. Total: 1.4180 s/iter. ETA=0:01:12
+[12/19 07:14:14] detectron2.evaluation.evaluator INFO: Inference done 190/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3486 s/iter. Total: 1.4127 s/iter. ETA=0:01:04
+[12/19 07:14:20] detectron2.evaluation.evaluator INFO: Inference done 194/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.3471 s/iter. Total: 1.4111 s/iter. ETA=0:00:59
+[12/19 07:14:25] detectron2.evaluation.evaluator INFO: Inference done 197/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3539 s/iter. Total: 1.4181 s/iter. ETA=0:00:55
+[12/19 07:14:31] detectron2.evaluation.evaluator INFO: Inference done 202/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.3493 s/iter. Total: 1.4134 s/iter. ETA=0:00:48
+[12/19 07:14:36] detectron2.evaluation.evaluator INFO: Inference done 207/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.3398 s/iter. Total: 1.4037 s/iter. ETA=0:00:40
+[12/19 07:14:43] detectron2.evaluation.evaluator INFO: Inference done 212/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.3357 s/iter. Total: 1.3996 s/iter. ETA=0:00:33
+[12/19 07:14:48] detectron2.evaluation.evaluator INFO: Inference done 216/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.3344 s/iter. Total: 1.3982 s/iter. ETA=0:00:27
+[12/19 07:14:53] detectron2.evaluation.evaluator INFO: Inference done 220/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.3332 s/iter. Total: 1.3970 s/iter. ETA=0:00:22
+[12/19 07:14:58] detectron2.evaluation.evaluator INFO: Inference done 224/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.3317 s/iter. Total: 1.3955 s/iter. ETA=0:00:16
+[12/19 07:15:05] detectron2.evaluation.evaluator INFO: Inference done 229/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.3291 s/iter. Total: 1.3928 s/iter. ETA=0:00:09
+[12/19 07:15:11] detectron2.evaluation.evaluator INFO: Inference done 233/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.3328 s/iter. Total: 1.3965 s/iter. ETA=0:00:04
+[12/19 07:15:16] detectron2.evaluation.evaluator INFO: Total inference time: 0:05:23.473999 (1.400320 s / iter per device, on 2 devices)
+[12/19 07:15:16] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:14 (0.062410 s / iter per device, on 2 devices)
+[12/19 08:24:53] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/19 08:24:53] detectron2.data.datasets.coco INFO: Loaded 472 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold3/test.json
+[12/19 08:24:53] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[12/19 08:24:53] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 08:24:53] detectron2.data.common INFO: Serializing 472 elements to byte tensors and concatenating them all ...
+[12/19 08:24:53] detectron2.data.common INFO: Serialized dataset takes 0.92 MiB
+[12/19 08:24:53] detectron2.evaluation.evaluator INFO: Start inference on 236 batches
+[12/19 08:25:11] detectron2.evaluation.evaluator INFO: Inference done 11/236. Dataloading: 0.0010 s/iter. Inference: 0.0631 s/iter. Eval: 1.4220 s/iter. Total: 1.4861 s/iter. ETA=0:05:34
+[12/19 08:25:16] detectron2.evaluation.evaluator INFO: Inference done 15/236. Dataloading: 0.0011 s/iter. Inference: 0.0625 s/iter. Eval: 1.3682 s/iter. Total: 1.4320 s/iter. ETA=0:05:16
+[12/19 08:25:21] detectron2.evaluation.evaluator INFO: Inference done 19/236. Dataloading: 0.0012 s/iter. Inference: 0.0620 s/iter. Eval: 1.3346 s/iter. Total: 1.3978 s/iter. ETA=0:05:03
+[12/19 08:25:27] detectron2.evaluation.evaluator INFO: Inference done 23/236. Dataloading: 0.0012 s/iter. Inference: 0.0617 s/iter. Eval: 1.3148 s/iter. Total: 1.3777 s/iter. ETA=0:04:53
+[12/19 08:25:33] detectron2.evaluation.evaluator INFO: Inference done 27/236. Dataloading: 0.0012 s/iter. Inference: 0.0622 s/iter. Eval: 1.3489 s/iter. Total: 1.4124 s/iter. ETA=0:04:55
+[12/19 08:25:39] detectron2.evaluation.evaluator INFO: Inference done 31/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.3786 s/iter. Total: 1.4425 s/iter. ETA=0:04:55
+[12/19 08:25:46] detectron2.evaluation.evaluator INFO: Inference done 35/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.3990 s/iter. Total: 1.4633 s/iter. ETA=0:04:54
+[12/19 08:25:51] detectron2.evaluation.evaluator INFO: Inference done 39/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.3902 s/iter. Total: 1.4542 s/iter. ETA=0:04:46
+[12/19 08:25:57] detectron2.evaluation.evaluator INFO: Inference done 44/236. Dataloading: 0.0012 s/iter. Inference: 0.0623 s/iter. Eval: 1.3609 s/iter. Total: 1.4245 s/iter. ETA=0:04:33
+[12/19 08:26:03] detectron2.evaluation.evaluator INFO: Inference done 48/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3540 s/iter. Total: 1.4175 s/iter. ETA=0:04:26
+[12/19 08:26:09] detectron2.evaluation.evaluator INFO: Inference done 52/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3706 s/iter. Total: 1.4344 s/iter. ETA=0:04:23
+[12/19 08:26:15] detectron2.evaluation.evaluator INFO: Inference done 56/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3629 s/iter. Total: 1.4266 s/iter. ETA=0:04:16
+[12/19 08:26:21] detectron2.evaluation.evaluator INFO: Inference done 60/236. Dataloading: 0.0013 s/iter. Inference: 0.0625 s/iter. Eval: 1.3744 s/iter. Total: 1.4383 s/iter. ETA=0:04:13
+[12/19 08:26:27] detectron2.evaluation.evaluator INFO: Inference done 64/236. Dataloading: 0.0013 s/iter. Inference: 0.0626 s/iter. Eval: 1.3830 s/iter. Total: 1.4470 s/iter. ETA=0:04:08
+[12/19 08:26:33] detectron2.evaluation.evaluator INFO: Inference done 69/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3665 s/iter. Total: 1.4302 s/iter. ETA=0:03:58
+[12/19 08:26:39] detectron2.evaluation.evaluator INFO: Inference done 73/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3615 s/iter. Total: 1.4252 s/iter. ETA=0:03:52
+[12/19 08:26:45] detectron2.evaluation.evaluator INFO: Inference done 77/236. Dataloading: 0.0013 s/iter. Inference: 0.0625 s/iter. Eval: 1.3695 s/iter. Total: 1.4334 s/iter. ETA=0:03:47
+[12/19 08:26:50] detectron2.evaluation.evaluator INFO: Inference done 81/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3644 s/iter. Total: 1.4282 s/iter. ETA=0:03:41
+[12/19 08:26:56] detectron2.evaluation.evaluator INFO: Inference done 84/236. Dataloading: 0.0013 s/iter. Inference: 0.0627 s/iter. Eval: 1.3790 s/iter. Total: 1.4430 s/iter. ETA=0:03:39
+[12/19 08:27:01] detectron2.evaluation.evaluator INFO: Inference done 88/236. Dataloading: 0.0013 s/iter. Inference: 0.0626 s/iter. Eval: 1.3739 s/iter. Total: 1.4379 s/iter. ETA=0:03:32
+[12/19 08:27:06] detectron2.evaluation.evaluator INFO: Inference done 92/236. Dataloading: 0.0013 s/iter. Inference: 0.0625 s/iter. Eval: 1.3694 s/iter. Total: 1.4333 s/iter. ETA=0:03:26
+[12/19 08:27:13] detectron2.evaluation.evaluator INFO: Inference done 96/236. Dataloading: 0.0013 s/iter. Inference: 0.0626 s/iter. Eval: 1.3761 s/iter. Total: 1.4401 s/iter. ETA=0:03:21
+[12/19 08:27:18] detectron2.evaluation.evaluator INFO: Inference done 100/236. Dataloading: 0.0013 s/iter. Inference: 0.0625 s/iter. Eval: 1.3713 s/iter. Total: 1.4352 s/iter. ETA=0:03:15
+[12/19 08:27:24] detectron2.evaluation.evaluator INFO: Inference done 105/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3615 s/iter. Total: 1.4252 s/iter. ETA=0:03:06
+[12/19 08:27:30] detectron2.evaluation.evaluator INFO: Inference done 108/236. Dataloading: 0.0013 s/iter. Inference: 0.0626 s/iter. Eval: 1.3727 s/iter. Total: 1.4367 s/iter. ETA=0:03:03
+[12/19 08:27:35] detectron2.evaluation.evaluator INFO: Inference done 112/236. Dataloading: 0.0013 s/iter. Inference: 0.0626 s/iter. Eval: 1.3691 s/iter. Total: 1.4330 s/iter. ETA=0:02:57
+[12/19 08:27:41] detectron2.evaluation.evaluator INFO: Inference done 117/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3611 s/iter. Total: 1.4249 s/iter. ETA=0:02:49
+[12/19 08:27:48] detectron2.evaluation.evaluator INFO: Inference done 121/236. Dataloading: 0.0013 s/iter. Inference: 0.0625 s/iter. Eval: 1.3666 s/iter. Total: 1.4305 s/iter. ETA=0:02:44
+[12/19 08:27:54] detectron2.evaluation.evaluator INFO: Inference done 126/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3594 s/iter. Total: 1.4231 s/iter. ETA=0:02:36
+[12/19 08:27:59] detectron2.evaluation.evaluator INFO: Inference done 129/236. Dataloading: 0.0013 s/iter. Inference: 0.0626 s/iter. Eval: 1.3694 s/iter. Total: 1.4334 s/iter. ETA=0:02:33
+[12/19 08:28:05] detectron2.evaluation.evaluator INFO: Inference done 134/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3541 s/iter. Total: 1.4178 s/iter. ETA=0:02:24
+[12/19 08:28:10] detectron2.evaluation.evaluator INFO: Inference done 137/236. Dataloading: 0.0013 s/iter. Inference: 0.0625 s/iter. Eval: 1.3630 s/iter. Total: 1.4269 s/iter. ETA=0:02:21
+[12/19 08:28:15] detectron2.evaluation.evaluator INFO: Inference done 142/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3489 s/iter. Total: 1.4125 s/iter. ETA=0:02:12
+[12/19 08:28:21] detectron2.evaluation.evaluator INFO: Inference done 145/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3579 s/iter. Total: 1.4216 s/iter. ETA=0:02:09
+[12/19 08:28:27] detectron2.evaluation.evaluator INFO: Inference done 150/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3532 s/iter. Total: 1.4169 s/iter. ETA=0:02:01
+[12/19 08:28:33] detectron2.evaluation.evaluator INFO: Inference done 154/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3514 s/iter. Total: 1.4150 s/iter. ETA=0:01:56
+[12/19 08:28:38] detectron2.evaluation.evaluator INFO: Inference done 158/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3496 s/iter. Total: 1.4131 s/iter. ETA=0:01:50
+[12/19 08:28:43] detectron2.evaluation.evaluator INFO: Inference done 162/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3478 s/iter. Total: 1.4114 s/iter. ETA=0:01:44
+[12/19 08:28:49] detectron2.evaluation.evaluator INFO: Inference done 165/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3563 s/iter. Total: 1.4200 s/iter. ETA=0:01:40
+[12/19 08:28:55] detectron2.evaluation.evaluator INFO: Inference done 169/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3599 s/iter. Total: 1.4236 s/iter. ETA=0:01:35
+[12/19 08:29:01] detectron2.evaluation.evaluator INFO: Inference done 174/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3546 s/iter. Total: 1.4182 s/iter. ETA=0:01:27
+[12/19 08:29:07] detectron2.evaluation.evaluator INFO: Inference done 178/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3530 s/iter. Total: 1.4166 s/iter. ETA=0:01:22
+[12/19 08:29:12] detectron2.evaluation.evaluator INFO: Inference done 181/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3601 s/iter. Total: 1.4238 s/iter. ETA=0:01:18
+[12/19 08:29:19] detectron2.evaluation.evaluator INFO: Inference done 185/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3637 s/iter. Total: 1.4275 s/iter. ETA=0:01:12
+[12/19 08:29:25] detectron2.evaluation.evaluator INFO: Inference done 190/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3587 s/iter. Total: 1.4224 s/iter. ETA=0:01:05
+[12/19 08:29:31] detectron2.evaluation.evaluator INFO: Inference done 194/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3587 s/iter. Total: 1.4224 s/iter. ETA=0:00:59
+[12/19 08:29:36] detectron2.evaluation.evaluator INFO: Inference done 197/236. Dataloading: 0.0013 s/iter. Inference: 0.0624 s/iter. Eval: 1.3653 s/iter. Total: 1.4291 s/iter. ETA=0:00:55
+[12/19 08:29:42] detectron2.evaluation.evaluator INFO: Inference done 202/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.3606 s/iter. Total: 1.4243 s/iter. ETA=0:00:48
+[12/19 08:29:48] detectron2.evaluation.evaluator INFO: Inference done 207/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3510 s/iter. Total: 1.4146 s/iter. ETA=0:00:41
+[12/19 08:29:54] detectron2.evaluation.evaluator INFO: Inference done 212/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3467 s/iter. Total: 1.4102 s/iter. ETA=0:00:33
+[12/19 08:29:59] detectron2.evaluation.evaluator INFO: Inference done 216/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3453 s/iter. Total: 1.4088 s/iter. ETA=0:00:28
+[12/19 08:30:04] detectron2.evaluation.evaluator INFO: Inference done 220/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3441 s/iter. Total: 1.4075 s/iter. ETA=0:00:22
+[12/19 08:30:10] detectron2.evaluation.evaluator INFO: Inference done 224/236. Dataloading: 0.0013 s/iter. Inference: 0.0620 s/iter. Eval: 1.3424 s/iter. Total: 1.4059 s/iter. ETA=0:00:16
+[12/19 08:30:16] detectron2.evaluation.evaluator INFO: Inference done 229/236. Dataloading: 0.0013 s/iter. Inference: 0.0620 s/iter. Eval: 1.3387 s/iter. Total: 1.4021 s/iter. ETA=0:00:09
+[12/19 08:30:22] detectron2.evaluation.evaluator INFO: Inference done 233/236. Dataloading: 0.0013 s/iter. Inference: 0.0620 s/iter. Eval: 1.3417 s/iter. Total: 1.4051 s/iter. ETA=0:00:04
+[12/19 08:30:27] detectron2.evaluation.evaluator INFO: Total inference time: 0:05:25.361816 (1.408493 s / iter per device, on 2 devices)
+[12/19 08:30:27] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:14 (0.062039 s / iter per device, on 2 devices)
+[12/19 08:58:23] detectron2.engine.hooks INFO: Overall training speed: 11998 iterations in 2:46:14 (0.8314 s / it)
+[12/19 08:58:23] detectron2.engine.hooks INFO: Total training time: 2:57:54 (0:11:39 on hooks)
+[12/19 08:58:23] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/19 08:58:23] detectron2.data.datasets.coco INFO: Loaded 472 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold3/test.json
+[12/19 08:58:23] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[12/19 08:58:23] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 08:58:23] detectron2.data.common INFO: Serializing 472 elements to byte tensors and concatenating them all ...
+[12/19 08:58:23] detectron2.data.common INFO: Serialized dataset takes 0.92 MiB
+[12/19 08:58:23] detectron2.evaluation.evaluator INFO: Start inference on 236 batches
+[12/19 08:58:42] detectron2.evaluation.evaluator INFO: Inference done 11/236. Dataloading: 0.0010 s/iter. Inference: 0.0649 s/iter. Eval: 1.4853 s/iter. Total: 1.5513 s/iter. ETA=0:05:49
+[12/19 08:58:47] detectron2.evaluation.evaluator INFO: Inference done 15/236. Dataloading: 0.0011 s/iter. Inference: 0.0642 s/iter. Eval: 1.4222 s/iter. Total: 1.4876 s/iter. ETA=0:05:28
+[12/19 08:58:53] detectron2.evaluation.evaluator INFO: Inference done 19/236. Dataloading: 0.0012 s/iter. Inference: 0.0633 s/iter. Eval: 1.3939 s/iter. Total: 1.4585 s/iter. ETA=0:05:16
+[12/19 08:58:58] detectron2.evaluation.evaluator INFO: Inference done 23/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.3753 s/iter. Total: 1.4394 s/iter. ETA=0:05:06
+[12/19 08:59:05] detectron2.evaluation.evaluator INFO: Inference done 27/236. Dataloading: 0.0012 s/iter. Inference: 0.0632 s/iter. Eval: 1.4135 s/iter. Total: 1.4779 s/iter. ETA=0:05:08
+[12/19 08:59:12] detectron2.evaluation.evaluator INFO: Inference done 31/236. Dataloading: 0.0012 s/iter. Inference: 0.0634 s/iter. Eval: 1.4501 s/iter. Total: 1.5148 s/iter. ETA=0:05:10
+[12/19 08:59:18] detectron2.evaluation.evaluator INFO: Inference done 35/236. Dataloading: 0.0012 s/iter. Inference: 0.0637 s/iter. Eval: 1.4668 s/iter. Total: 1.5318 s/iter. ETA=0:05:07
+[12/19 08:59:24] detectron2.evaluation.evaluator INFO: Inference done 39/236. Dataloading: 0.0012 s/iter. Inference: 0.0633 s/iter. Eval: 1.4477 s/iter. Total: 1.5123 s/iter. ETA=0:04:57
+[12/19 08:59:30] detectron2.evaluation.evaluator INFO: Inference done 44/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.4158 s/iter. Total: 1.4799 s/iter. ETA=0:04:44
+[12/19 08:59:35] detectron2.evaluation.evaluator INFO: Inference done 48/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.4051 s/iter. Total: 1.4690 s/iter. ETA=0:04:36
+[12/19 08:59:42] detectron2.evaluation.evaluator INFO: Inference done 52/236. Dataloading: 0.0012 s/iter. Inference: 0.0628 s/iter. Eval: 1.4184 s/iter. Total: 1.4825 s/iter. ETA=0:04:32
+[12/19 08:59:47] detectron2.evaluation.evaluator INFO: Inference done 56/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.4102 s/iter. Total: 1.4741 s/iter. ETA=0:04:25
+[12/19 08:59:54] detectron2.evaluation.evaluator INFO: Inference done 60/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.4208 s/iter. Total: 1.4849 s/iter. ETA=0:04:21
+[12/19 09:00:01] detectron2.evaluation.evaluator INFO: Inference done 64/236. Dataloading: 0.0012 s/iter. Inference: 0.0629 s/iter. Eval: 1.4306 s/iter. Total: 1.4948 s/iter. ETA=0:04:17
+[12/19 09:00:07] detectron2.evaluation.evaluator INFO: Inference done 69/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.4142 s/iter. Total: 1.4781 s/iter. ETA=0:04:06
+[12/19 09:00:12] detectron2.evaluation.evaluator INFO: Inference done 73/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.4081 s/iter. Total: 1.4719 s/iter. ETA=0:03:59
+[12/19 09:00:19] detectron2.evaluation.evaluator INFO: Inference done 77/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.4165 s/iter. Total: 1.4804 s/iter. ETA=0:03:55
+[12/19 09:00:24] detectron2.evaluation.evaluator INFO: Inference done 81/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.4112 s/iter. Total: 1.4750 s/iter. ETA=0:03:48
+[12/19 09:00:30] detectron2.evaluation.evaluator INFO: Inference done 84/236. Dataloading: 0.0012 s/iter. Inference: 0.0627 s/iter. Eval: 1.4268 s/iter. Total: 1.4908 s/iter. ETA=0:03:46
+[12/19 09:00:36] detectron2.evaluation.evaluator INFO: Inference done 88/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.4219 s/iter. Total: 1.4858 s/iter. ETA=0:03:39
+[12/19 09:00:41] detectron2.evaluation.evaluator INFO: Inference done 92/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.4170 s/iter. Total: 1.4808 s/iter. ETA=0:03:33
+[12/19 09:00:48] detectron2.evaluation.evaluator INFO: Inference done 96/236. Dataloading: 0.0012 s/iter. Inference: 0.0626 s/iter. Eval: 1.4235 s/iter. Total: 1.4874 s/iter. ETA=0:03:28
+[12/19 09:00:53] detectron2.evaluation.evaluator INFO: Inference done 100/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.4189 s/iter. Total: 1.4828 s/iter. ETA=0:03:21
+[12/19 09:01:00] detectron2.evaluation.evaluator INFO: Inference done 105/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.4094 s/iter. Total: 1.4731 s/iter. ETA=0:03:12
+[12/19 09:01:05] detectron2.evaluation.evaluator INFO: Inference done 108/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.4213 s/iter. Total: 1.4852 s/iter. ETA=0:03:10
+[12/19 09:01:11] detectron2.evaluation.evaluator INFO: Inference done 112/236. Dataloading: 0.0012 s/iter. Inference: 0.0625 s/iter. Eval: 1.4170 s/iter. Total: 1.4808 s/iter. ETA=0:03:03
+[12/19 09:01:17] detectron2.evaluation.evaluator INFO: Inference done 117/236. Dataloading: 0.0012 s/iter. Inference: 0.0623 s/iter. Eval: 1.4080 s/iter. Total: 1.4716 s/iter. ETA=0:02:55
+[12/19 09:01:24] detectron2.evaluation.evaluator INFO: Inference done 121/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.4132 s/iter. Total: 1.4769 s/iter. ETA=0:02:49
+[12/19 09:01:30] detectron2.evaluation.evaluator INFO: Inference done 126/236. Dataloading: 0.0012 s/iter. Inference: 0.0623 s/iter. Eval: 1.4053 s/iter. Total: 1.4689 s/iter. ETA=0:02:41
+[12/19 09:01:36] detectron2.evaluation.evaluator INFO: Inference done 129/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.4159 s/iter. Total: 1.4796 s/iter. ETA=0:02:38
+[12/19 09:01:41] detectron2.evaluation.evaluator INFO: Inference done 134/236. Dataloading: 0.0012 s/iter. Inference: 0.0622 s/iter. Eval: 1.4006 s/iter. Total: 1.4642 s/iter. ETA=0:02:29
+[12/19 09:01:47] detectron2.evaluation.evaluator INFO: Inference done 137/236. Dataloading: 0.0012 s/iter. Inference: 0.0624 s/iter. Eval: 1.4108 s/iter. Total: 1.4745 s/iter. ETA=0:02:25
+[12/19 09:01:52] detectron2.evaluation.evaluator INFO: Inference done 142/236. Dataloading: 0.0012 s/iter. Inference: 0.0622 s/iter. Eval: 1.3968 s/iter. Total: 1.4603 s/iter. ETA=0:02:17
+[12/19 09:01:58] detectron2.evaluation.evaluator INFO: Inference done 145/236. Dataloading: 0.0012 s/iter. Inference: 0.0623 s/iter. Eval: 1.4068 s/iter. Total: 1.4704 s/iter. ETA=0:02:13
+[12/19 09:02:05] detectron2.evaluation.evaluator INFO: Inference done 150/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.4002 s/iter. Total: 1.4637 s/iter. ETA=0:02:05
+[12/19 09:02:10] detectron2.evaluation.evaluator INFO: Inference done 154/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3978 s/iter. Total: 1.4613 s/iter. ETA=0:01:59
+[12/19 09:02:16] detectron2.evaluation.evaluator INFO: Inference done 158/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3958 s/iter. Total: 1.4593 s/iter. ETA=0:01:53
+[12/19 09:02:21] detectron2.evaluation.evaluator INFO: Inference done 162/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3945 s/iter. Total: 1.4580 s/iter. ETA=0:01:47
+[12/19 09:02:27] detectron2.evaluation.evaluator INFO: Inference done 165/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.4023 s/iter. Total: 1.4659 s/iter. ETA=0:01:44
+[12/19 09:02:33] detectron2.evaluation.evaluator INFO: Inference done 169/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.4066 s/iter. Total: 1.4702 s/iter. ETA=0:01:38
+[12/19 09:02:40] detectron2.evaluation.evaluator INFO: Inference done 174/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.4011 s/iter. Total: 1.4647 s/iter. ETA=0:01:30
+[12/19 09:02:45] detectron2.evaluation.evaluator INFO: Inference done 178/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3991 s/iter. Total: 1.4626 s/iter. ETA=0:01:24
+[12/19 09:02:51] detectron2.evaluation.evaluator INFO: Inference done 181/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.4065 s/iter. Total: 1.4702 s/iter. ETA=0:01:20
+[12/19 09:02:58] detectron2.evaluation.evaluator INFO: Inference done 185/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.4099 s/iter. Total: 1.4736 s/iter. ETA=0:01:15
+[12/19 09:03:04] detectron2.evaluation.evaluator INFO: Inference done 190/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.4045 s/iter. Total: 1.4681 s/iter. ETA=0:01:07
+[12/19 09:03:09] detectron2.evaluation.evaluator INFO: Inference done 194/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.4028 s/iter. Total: 1.4664 s/iter. ETA=0:01:01
+[12/19 09:03:15] detectron2.evaluation.evaluator INFO: Inference done 197/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.4094 s/iter. Total: 1.4731 s/iter. ETA=0:00:57
+[12/19 09:03:22] detectron2.evaluation.evaluator INFO: Inference done 202/236. Dataloading: 0.0013 s/iter. Inference: 0.0623 s/iter. Eval: 1.4064 s/iter. Total: 1.4700 s/iter. ETA=0:00:49
+[12/19 09:03:27] detectron2.evaluation.evaluator INFO: Inference done 207/236. Dataloading: 0.0013 s/iter. Inference: 0.0622 s/iter. Eval: 1.3968 s/iter. Total: 1.4604 s/iter. ETA=0:00:42
+[12/19 09:03:34] detectron2.evaluation.evaluator INFO: Inference done 212/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3927 s/iter. Total: 1.4562 s/iter. ETA=0:00:34
+[12/19 09:03:39] detectron2.evaluation.evaluator INFO: Inference done 216/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3915 s/iter. Total: 1.4550 s/iter. ETA=0:00:29
+[12/19 09:03:45] detectron2.evaluation.evaluator INFO: Inference done 220/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3902 s/iter. Total: 1.4537 s/iter. ETA=0:00:23
+[12/19 09:03:50] detectron2.evaluation.evaluator INFO: Inference done 224/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3891 s/iter. Total: 1.4526 s/iter. ETA=0:00:17
+[12/19 09:03:57] detectron2.evaluation.evaluator INFO: Inference done 229/236. Dataloading: 0.0013 s/iter. Inference: 0.0620 s/iter. Eval: 1.3856 s/iter. Total: 1.4490 s/iter. ETA=0:00:10
+[12/19 09:04:04] detectron2.evaluation.evaluator INFO: Inference done 233/236. Dataloading: 0.0013 s/iter. Inference: 0.0621 s/iter. Eval: 1.3892 s/iter. Total: 1.4527 s/iter. ETA=0:00:04
+[12/19 09:04:09] detectron2.evaluation.evaluator INFO: Total inference time: 0:05:36.365575 (1.456128 s / iter per device, on 2 devices)
+[12/19 09:04:09] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:14 (0.062115 s / iter per device, on 2 devices)
+[12/19 19:28:16] detectron2 INFO: Rank of current process: 1. World size: 2
+[12/19 19:28:17] detectron2 INFO: Environment info:
+-------------------------------  -------------------------------------------------------------------------------------------
+sys.platform                     linux
+Python                           3.10.0 (default, Mar  3 2022, 09:58:08) [GCC 7.5.0]
+numpy                            2.1.2
+detectron2                       0.6 @/root/code/qingyue_chen/detectron2/detectron2
+Compiler                         GCC 11.4
+CUDA compiler                    CUDA 12.4
+detectron2 arch flags            8.9
+DETECTRON2_ENV_MODULE            <not set>
+PyTorch                          2.5.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch
+PyTorch debug build              False
+torch._C._GLIBCXX_USE_CXX11_ABI  False
+GPU available                    Yes
+GPU 0,1                          NVIDIA GeForce RTX 4090 (arch=8.9)
+Driver version                   550.127.05
+CUDA_HOME                        /usr/local/cuda-12.4
+Pillow                           11.3.0
+torchvision                      0.20.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torchvision
+torchvision arch flags           5.0, 6.0, 7.0, 7.5, 8.0, 8.6, 9.0
+fvcore                           0.1.5.post20221221
+iopath                           0.1.9
+cv2                              4.12.0
+-------------------------------  -------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 90.1  (built against CUDA 12.4)
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.5.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+[12/19 19:28:17] detectron2 INFO: Command line arguments: Namespace(config_file='/root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3/config.yaml', resume=False, eval_only=True, num_gpus=2, num_machines=1, machine_rank=0, dist_url='tcp://127.0.0.1:49152', opts=['MODEL.WEIGHTS', '/root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3/model_final.pth', 'OUTPUT_DIR', '/root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3'])
+[12/19 19:28:17] detectron2 INFO: Contents of args.config_file=/root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3/config.yaml:
+[38;5;204mCUDNN_BENCHMARK[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;204mDATALOADER[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mASPECT_RATIO_GROUPING[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m  [39m[38;5;204mFILTER_EMPTY_ANNOTATIONS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m  [39m[38;5;204mNUM_WORKERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m  [39m[38;5;204mREPEAT_SQRT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m  [39m[38;5;204mREPEAT_THRESHOLD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m  [39m[38;5;204mSAMPLER_TRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mTrainingSampler[39m
+[38;5;204mDATASETS[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mPRECOMPUTED_PROPOSAL_TOPK_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1000[39m
+[38;5;15m  [39m[38;5;204mPRECOMPUTED_PROPOSAL_TOPK_TRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2000[39m
+[38;5;15m  [39m[38;5;204mPROPOSAL_FILES_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;15m][39m
+[38;5;15m  [39m[38;5;204mPROPOSAL_FILES_TRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;15m][39m
+[38;5;15m  [39m[38;5;204mTEST[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mbonecell_val_fold3[39m
+[38;5;15m  [39m[38;5;204mTRAIN[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mbonecell_train_fold3[39m
+[38;5;204mFLOAT32_PRECISION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m'[39m[38;5;186m'[39m
+[38;5;204mGLOBAL[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mHACK[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;204mINPUT[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mCOLOR_AUG_SSD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mCROP[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mSINGLE_CATEGORY_MAX_AREA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mSIZE[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.9[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.9[39m
+[38;5;15m    [39m[38;5;204mTYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mrelative_range[39m
+[38;5;15m  [39m[38;5;204mDATASET_MAPPER_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mcoco_instance_lsj[39m
+[38;5;15m  [39m[38;5;204mFORMAT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mRGB[39m
+[38;5;15m  [39m[38;5;204mIMAGE_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1024[39m
+[38;5;15m  [39m[38;5;204mMASK_FORMAT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mpolygon[39m
+[38;5;15m  [39m[38;5;204mMAX_SCALE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m  [39m[38;5;204mMAX_SIZE_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1333[39m
+[38;5;15m  [39m[38;5;204mMAX_SIZE_TRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1333[39m
+[38;5;15m  [39m[38;5;204mMIN_SCALE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m  [39m[38;5;204mMIN_SIZE_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m800[39m
+[38;5;15m  [39m[38;5;204mMIN_SIZE_TRAIN[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m800[39m
+[38;5;15m  [39m[38;5;204mMIN_SIZE_TRAIN_SAMPLING[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mchoice[39m
+[38;5;15m  [39m[38;5;204mRANDOM_FLIP[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mhorizontal[39m
+[38;5;15m  [39m[38;5;204mSIZE_DIVISIBILITY[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m-1[39m
+[38;5;204mMODEL[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mANCHOR_GENERATOR[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mANGLES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m-90[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m90[39m
+[38;5;15m    [39m[38;5;204mASPECT_RATIOS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mDefaultAnchorGenerator[39m
+[38;5;15m    [39m[38;5;204mOFFSET[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m    [39m[38;5;204mSIZES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m32[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m64[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m128[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m  [39m[38;5;204mBACKBONE[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mFREEZE_AT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mbuild_resnet_backbone[39m
+[38;5;15m  [39m[38;5;204mDEVICE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mcuda[39m
+[38;5;15m  [39m[38;5;204mFPN[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mFUSE_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141msum[39m
+[38;5;15m    [39m[38;5;204mIN_FEATURES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;15m][39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m'[39m[38;5;186m'[39m
+[38;5;15m    [39m[38;5;204mOUT_CHANNELS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m  [39m[38;5;204mKEYPOINT_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mLOAD_PROPOSALS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mMASK_FORMER[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mCLASS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m    [39m[38;5;204mCLASS_WEIGHTS_PATH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m/root/code/qingyue_chen/Mask2Former/my_data/weights/fold3.npy[39m
+[38;5;15m    [39m[38;5;204mDEC_LAYERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m10[39m
+[38;5;15m    [39m[38;5;204mDEEP_SUPERVISION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mDICE_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m5.0[39m
+[38;5;15m    [39m[38;5;204mDIM_FEEDFORWARD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2048[39m
+[38;5;15m    [39m[38;5;204mDROPOUT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m    [39m[38;5;204mENC_LAYERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mENFORCE_INPUT_PROJ[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mHIDDEN_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mIMPORTANCE_SAMPLE_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.75[39m
+[38;5;15m    [39m[38;5;204mMASK_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m5.0[39m
+[38;5;15m    [39m[38;5;204mNHEADS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m8[39m
+[38;5;15m    [39m[38;5;204mNO_OBJECT_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m    [39m[38;5;204mNUM_OBJECT_QUERIES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m100[39m
+[38;5;15m    [39m[38;5;204mOVERSAMPLE_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m3.0[39m
+[38;5;15m    [39m[38;5;204mPRE_NORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mSIZE_DIVISIBILITY[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m32[39m
+[38;5;15m    [39m[38;5;204mTEST[39m[38;5;15m:[39m
+[38;5;15m      [39m[38;5;204mINSTANCE_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m      [39m[38;5;204mOBJECT_MASK_THRESHOLD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.8[39m
+[38;5;15m      [39m[38;5;204mOVERLAP_THRESHOLD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.8[39m
+[38;5;15m      [39m[38;5;204mPANOPTIC_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m      [39m[38;5;204mSEMANTIC_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m      [39m[38;5;204mSEM_SEG_POSTPROCESSING_BEFORE_INFERENCE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mTRAIN_NUM_POINTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m12544[39m
+[38;5;15m    [39m[38;5;204mTRANSFORMER_DECODER_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mMultiScaleMaskedTransformerDecoder[39m
+[38;5;15m    [39m[38;5;204mTRANSFORMER_IN_FEATURE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mmulti_scale_pixel_decoder[39m
+[38;5;15m  [39m[38;5;204mMASK_ON[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mMETA_ARCHITECTURE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mMaskFormer[39m
+[38;5;15m  [39m[38;5;204mPANOPTIC_FPN[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mCOMBINE[39m[38;5;15m:[39m
+[38;5;15m      [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m      [39m[38;5;204mINSTANCES_CONFIDENCE_THRESH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m      [39m[38;5;204mOVERLAP_THRESH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m      [39m[38;5;204mSTUFF_AREA_LIMIT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4096[39m
+[38;5;15m    [39m[38;5;204mINSTANCE_LOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m  [39m[38;5;204mPIXEL_MEAN[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m123.675[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m116.28[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m103.53[39m
+[38;5;15m  [39m[38;5;204mPIXEL_STD[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m58.395[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m57.12[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m57.375[39m
+[38;5;15m  [39m[38;5;204mPROPOSAL_GENERATOR[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mMIN_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mRPN[39m
+[38;5;15m  [39m[38;5;204mRESNETS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mDEFORM_MODULATED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mDEFORM_NUM_GROUPS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mDEFORM_ON_PER_STAGE[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mDEPTH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m101[39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mFrozenBN[39m
+[38;5;15m    [39m[38;5;204mNUM_GROUPS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mOUT_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres2[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres4[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres5[39m
+[38;5;15m    [39m[38;5;204mRES2_OUT_CHANNELS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mRES4_DILATION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mRES5_DILATION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mRES5_MULTI_GRID[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m2[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m    [39m[38;5;204mSTEM_OUT_CHANNELS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m64[39m
+[38;5;15m    [39m[38;5;204mSTEM_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mdeeplab[39m
+[38;5;15m    [39m[38;5;204mSTRIDE_IN_1X1[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mWIDTH_PER_GROUP[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m64[39m
+[38;5;15m  [39m[38;5;204mRETINANET[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_LOSS_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141msmooth_l1[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_WEIGHTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m&id002[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mFOCAL_LOSS_ALPHA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.25[39m
+[38;5;15m    [39m[38;5;204mFOCAL_LOSS_GAMMA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m    [39m[38;5;204mIN_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mp3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mp4[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mp5[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mp6[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mp7[39m
+[38;5;15m    [39m[38;5;204mIOU_LABELS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m-1[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mIOU_THRESHOLDS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.4[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;204mNMS_THRESH_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m'[39m[38;5;186m'[39m
+[38;5;15m    [39m[38;5;204mNUM_CLASSES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m80[39m
+[38;5;15m    [39m[38;5;204mNUM_CONVS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m    [39m[38;5;204mPRIOR_PROB[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.01[39m
+[38;5;15m    [39m[38;5;204mSCORE_THRESH_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.05[39m
+[38;5;15m    [39m[38;5;204mSMOOTH_L1_LOSS_BETA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m    [39m[38;5;204mTOPK_CANDIDATES_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1000[39m
+[38;5;15m  [39m[38;5;204mROI_BOX_CASCADE_HEAD[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_WEIGHTS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;15m&id001[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m10.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m10.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m5.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m5.0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m20.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m20.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m10.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m10.0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m30.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m30.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m15.0[39m
+[38;5;15m      [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m15.0[39m
+[38;5;15m    [39m[38;5;204mIOUS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.6[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.7[39m
+[38;5;15m  [39m[38;5;204mROI_BOX_HEAD[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_LOSS_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141msmooth_l1[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_LOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_WEIGHTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m*id001[39m
+[38;5;15m    [39m[38;5;204mCLS_AGNOSTIC_BBOX_REG[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mCONV_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mFC_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1024[39m
+[38;5;15m    [39m[38;5;204mFED_LOSS_FREQ_WEIGHT_POWER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;204mFED_LOSS_NUM_CLASSES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m50[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m'[39m[38;5;186m'[39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m'[39m[38;5;186m'[39m
+[38;5;15m    [39m[38;5;204mNUM_CONV[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mNUM_FC[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mPOOLER_RESOLUTION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m14[39m
+[38;5;15m    [39m[38;5;204mPOOLER_SAMPLING_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mPOOLER_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mROIAlignV2[39m
+[38;5;15m    [39m[38;5;204mSMOOTH_L1_BETA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m    [39m[38;5;204mTRAIN_ON_PRED_BOXES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mUSE_FED_LOSS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mUSE_SIGMOID_CE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mROI_HEADS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mBATCH_SIZE_PER_IMAGE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;204mIN_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres4[39m
+[38;5;15m    [39m[38;5;204mIOU_LABELS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mIOU_THRESHOLDS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mRes5ROIHeads[39m
+[38;5;15m    [39m[38;5;204mNMS_THRESH_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;204mNUM_CLASSES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m80[39m
+[38;5;15m    [39m[38;5;204mPOSITIVE_FRACTION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.25[39m
+[38;5;15m    [39m[38;5;204mPROPOSAL_APPEND_GT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mSCORE_THRESH_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.05[39m
+[38;5;15m  [39m[38;5;204mROI_KEYPOINT_HEAD[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mCONV_DIMS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m512[39m
+[38;5;15m    [39m[38;5;204mLOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mMIN_KEYPOINTS_PER_IMAGE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mKRCNNConvDeconvUpsampleHead[39m
+[38;5;15m    [39m[38;5;204mNORMALIZE_LOSS_BY_VISIBLE_KEYPOINTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mNUM_KEYPOINTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m17[39m
+[38;5;15m    [39m[38;5;204mPOOLER_RESOLUTION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m14[39m
+[38;5;15m    [39m[38;5;204mPOOLER_SAMPLING_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mPOOLER_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mROIAlignV2[39m
+[38;5;15m  [39m[38;5;204mROI_MASK_HEAD[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mCLS_AGNOSTIC_MASK[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mCONV_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mMaskRCNNConvUpsampleHead[39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;186m'[39m[38;5;186m'[39m
+[38;5;15m    [39m[38;5;204mNUM_CONV[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mPOOLER_RESOLUTION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m14[39m
+[38;5;15m    [39m[38;5;204mPOOLER_SAMPLING_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;204mPOOLER_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mROIAlignV2[39m
+[38;5;15m  [39m[38;5;204mRPN[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mBATCH_SIZE_PER_IMAGE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_LOSS_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141msmooth_l1[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_LOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mBBOX_REG_WEIGHTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m*id002[39m
+[38;5;15m    [39m[38;5;204mBOUNDARY_THRESH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m-1[39m
+[38;5;15m    [39m[38;5;204mCONV_DIMS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m-1[39m
+[38;5;15m    [39m[38;5;204mHEAD_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mStandardRPNHead[39m
+[38;5;15m    [39m[38;5;204mIN_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres4[39m
+[38;5;15m    [39m[38;5;204mIOU_LABELS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m-1[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1[39m
+[38;5;15m    [39m[38;5;204mIOU_THRESHOLDS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m0.7[39m
+[38;5;15m    [39m[38;5;204mLOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mNMS_THRESH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.7[39m
+[38;5;15m    [39m[38;5;204mPOSITIVE_FRACTION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.5[39m
+[38;5;15m    [39m[38;5;204mPOST_NMS_TOPK_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1000[39m
+[38;5;15m    [39m[38;5;204mPOST_NMS_TOPK_TRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2000[39m
+[38;5;15m    [39m[38;5;204mPRE_NMS_TOPK_TEST[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m6000[39m
+[38;5;15m    [39m[38;5;204mPRE_NMS_TOPK_TRAIN[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m12000[39m
+[38;5;15m    [39m[38;5;204mSMOOTH_L1_BETA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m  [39m[38;5;204mSEM_SEG_HEAD[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mASPP_CHANNELS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mASPP_DILATIONS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m6[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m12[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m18[39m
+[38;5;15m    [39m[38;5;204mASPP_DROPOUT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m    [39m[38;5;204mCOMMON_STRIDE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m    [39m[38;5;204mCONVS_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mDEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres4[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres5[39m
+[38;5;15m    [39m[38;5;204mDEFORMABLE_TRANSFORMER_ENCODER_N_HEADS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m8[39m
+[38;5;15m    [39m[38;5;204mDEFORMABLE_TRANSFORMER_ENCODER_N_POINTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m    [39m[38;5;204mIGNORE_VALUE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m255[39m
+[38;5;15m    [39m[38;5;204mIN_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres2[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres4[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres5[39m
+[38;5;15m    [39m[38;5;204mLOSS_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mhard_pixel_mining[39m
+[38;5;15m    [39m[38;5;204mLOSS_WEIGHT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m    [39m[38;5;204mMASK_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m256[39m
+[38;5;15m    [39m[38;5;204mNAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mMaskFormerHead[39m
+[38;5;15m    [39m[38;5;204mNORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mGN[39m
+[38;5;15m    [39m[38;5;204mNUM_CLASSES[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m49[39m
+[38;5;15m    [39m[38;5;204mPIXEL_DECODER_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mMSDeformAttnPixelDecoder[39m
+[38;5;15m    [39m[38;5;204mPROJECT_CHANNELS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m48[39m
+[38;5;15m    [39m[38;5;204mPROJECT_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres2[39m
+[38;5;15m    [39m[38;5;204mTRANSFORMER_ENC_LAYERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m6[39m
+[38;5;15m    [39m[38;5;204mUSE_DEPTHWISE_SEPARABLE_CONV[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mSWIN[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mAPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mATTN_DROP_RATE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m    [39m[38;5;204mDEPTHS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m2[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m2[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m6[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m2[39m
+[38;5;15m    [39m[38;5;204mDROP_PATH_RATE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.3[39m
+[38;5;15m    [39m[38;5;204mDROP_RATE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m    [39m[38;5;204mEMBED_DIM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m96[39m
+[38;5;15m    [39m[38;5;204mMLP_RATIO[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4.0[39m
+[38;5;15m    [39m[38;5;204mNUM_HEADS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m6[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m12[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m24[39m
+[38;5;15m    [39m[38;5;204mOUT_FEATURES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres2[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres3[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres4[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141mres5[39m
+[38;5;15m    [39m[38;5;204mPATCH_NORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mPATCH_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4[39m
+[38;5;15m    [39m[38;5;204mPRETRAIN_IMG_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m224[39m
+[38;5;15m    [39m[38;5;204mQKV_BIAS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mQK_SCALE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mnull[39m
+[38;5;15m    [39m[38;5;204mUSE_CHECKPOINT[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mWINDOW_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m7[39m
+[38;5;15m  [39m[38;5;204mWEIGHTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m/root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/model_final_eba159.pkl[39m
+[38;5;204mOUTPUT_DIR[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m/root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3[39m
+[38;5;204mSEED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m-1[39m
+[38;5;204mSOLVER[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mAMP[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m  [39m[38;5;204mBACKBONE_MULTIPLIER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m  [39m[38;5;204mBASE_LR[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0001[39m
+[38;5;15m  [39m[38;5;204mBASE_LR_END[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m  [39m[38;5;204mBIAS_LR_FACTOR[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m  [39m[38;5;204mCHECKPOINT_PERIOD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m5000[39m
+[38;5;15m  [39m[38;5;204mCLIP_GRADIENTS[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mCLIP_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfull_model[39m
+[38;5;15m    [39m[38;5;204mCLIP_VALUE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.01[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mNORM_TYPE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2.0[39m
+[38;5;15m  [39m[38;5;204mGAMMA[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.1[39m
+[38;5;15m  [39m[38;5;204mIMS_PER_BATCH[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m16[39m
+[38;5;15m  [39m[38;5;204mLR_SCHEDULER_NAME[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mWarmupMultiStepLR[39m
+[38;5;15m  [39m[38;5;204mMAX_ITER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m12000[39m
+[38;5;15m  [39m[38;5;204mMOMENTUM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.9[39m
+[38;5;15m  [39m[38;5;204mNESTEROV[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mNUM_DECAYS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m3[39m
+[38;5;15m  [39m[38;5;204mOPTIMIZER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mADAMW[39m
+[38;5;15m  [39m[38;5;204mPOLY_LR_CONSTANT_ENDING[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m  [39m[38;5;204mPOLY_LR_POWER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.9[39m
+[38;5;15m  [39m[38;5;204mREFERENCE_WORLD_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+[38;5;15m  [39m[38;5;204mRESCALE_INTERVAL[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m  [39m[38;5;204mSTEPS[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m7500[39m
+[38;5;15m  [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m9000[39m
+[38;5;15m  [39m[38;5;204mWARMUP_FACTOR[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m1.0[39m
+[38;5;15m  [39m[38;5;204mWARMUP_ITERS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m10[39m
+[38;5;15m  [39m[38;5;204mWARMUP_METHOD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mlinear[39m
+[38;5;15m  [39m[38;5;204mWEIGHT_DECAY[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.05[39m
+[38;5;15m  [39m[38;5;204mWEIGHT_DECAY_BIAS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mnull[39m
+[38;5;15m  [39m[38;5;204mWEIGHT_DECAY_EMBED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;15m  [39m[38;5;204mWEIGHT_DECAY_NORM[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0.0[39m
+[38;5;204mTEST[39m[38;5;15m:[39m
+[38;5;15m  [39m[38;5;204mAUG[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mFLIP[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mtrue[39m
+[38;5;15m    [39m[38;5;204mMAX_SIZE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m4000[39m
+[38;5;15m    [39m[38;5;204mMIN_SIZES[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m400[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m500[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m600[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m700[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m800[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m900[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1000[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1100[39m
+[38;5;15m    [39m[38;5;15m-[39m[38;5;15m [39m[38;5;141m1200[39m
+[38;5;15m  [39m[38;5;204mDETECTIONS_PER_IMAGE[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m100[39m
+[38;5;15m  [39m[38;5;204mEVAL_PERIOD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m5000[39m
+[38;5;15m  [39m[38;5;204mEXPECTED_RESULTS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;15m][39m
+[38;5;15m  [39m[38;5;204mKEYPOINT_OKS_SIGMAS[39m[38;5;15m:[39m[38;5;15m [39m[38;5;15m[[39m[38;5;15m][39m
+[38;5;15m  [39m[38;5;204mPRECISE_BN[39m[38;5;15m:[39m
+[38;5;15m    [39m[38;5;204mENABLED[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141mfalse[39m
+[38;5;15m    [39m[38;5;204mNUM_ITER[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m200[39m
+[38;5;204mVERSION[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m2[39m
+[38;5;204mVIS_PERIOD[39m[38;5;15m:[39m[38;5;15m [39m[38;5;141m0[39m
+
+[12/19 19:28:17] detectron2.utils.env INFO: Using a generated random seed 18373172
+[12/19 19:28:18] detectron2.engine.defaults INFO: Model:
+MaskFormer(
+  (backbone): ResNet(
+    (stem): BasicStem(
+      (conv1): Conv2d(
+        3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+        (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+      )
+    )
+    (res2): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+      )
+    )
+    (res3): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+      (3): BottleneckBlock(
+        (conv1): Conv2d(
+          512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+      )
+    )
+    (res4): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (3): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (4): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (5): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (6): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (7): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (8): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (9): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (10): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (11): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (12): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (13): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (14): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (15): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (16): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (17): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (18): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (19): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (20): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (21): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+      (22): BottleneckBlock(
+        (conv1): Conv2d(
+          1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+        )
+      )
+    )
+    (res5): Sequential(
+      (0): BottleneckBlock(
+        (shortcut): Conv2d(
+          1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+        (conv1): Conv2d(
+          1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+      )
+      (1): BottleneckBlock(
+        (conv1): Conv2d(
+          2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+      )
+      (2): BottleneckBlock(
+        (conv1): Conv2d(
+          2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv2): Conv2d(
+          512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+        )
+        (conv3): Conv2d(
+          512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+          (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+        )
+      )
+    )
+  )
+  (sem_seg_head): MaskFormerHead(
+    (pixel_decoder): MSDeformAttnPixelDecoder(
+      (input_proj): ModuleList(
+        (0): Sequential(
+          (0): Conv2d(2048, 256, kernel_size=(1, 1), stride=(1, 1))
+          (1): GroupNorm(32, 256, eps=1e-05, affine=True)
+        )
+        (1): Sequential(
+          (0): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1))
+          (1): GroupNorm(32, 256, eps=1e-05, affine=True)
+        )
+        (2): Sequential(
+          (0): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+          (1): GroupNorm(32, 256, eps=1e-05, affine=True)
+        )
+      )
+      (transformer): MSDeformAttnTransformerEncoderOnly(
+        (encoder): MSDeformAttnTransformerEncoder(
+          (layers): ModuleList(
+            (0-5): 6 x MSDeformAttnTransformerEncoderLayer(
+              (self_attn): MSDeformAttn(
+                (sampling_offsets): Linear(in_features=256, out_features=192, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=96, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+              (dropout1): Dropout(p=0.0, inplace=False)
+              (norm1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (linear1): Linear(in_features=256, out_features=1024, bias=True)
+              (dropout2): Dropout(p=0.0, inplace=False)
+              (linear2): Linear(in_features=1024, out_features=256, bias=True)
+              (dropout3): Dropout(p=0.0, inplace=False)
+              (norm2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+        )
+      )
+      (pe_layer): Positional encoding PositionEmbeddingSine
+          num_pos_feats: 128
+          temperature: 10000
+          normalize: True
+          scale: 6.283185307179586
+      (mask_features): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1))
+      (adapter_1): Conv2d(
+        256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): GroupNorm(32, 256, eps=1e-05, affine=True)
+      )
+      (layer_1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): GroupNorm(32, 256, eps=1e-05, affine=True)
+      )
+    )
+    (predictor): MultiScaleMaskedTransformerDecoder(
+      (pe_layer): Positional encoding PositionEmbeddingSine
+          num_pos_feats: 128
+          temperature: 10000
+          normalize: True
+          scale: 6.283185307179586
+      (transformer_self_attention_layers): ModuleList(
+        (0-8): 9 x SelfAttentionLayer(
+          (self_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+          )
+          (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (transformer_cross_attention_layers): ModuleList(
+        (0-8): 9 x CrossAttentionLayer(
+          (multihead_attn): MultiheadAttention(
+            (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+          )
+          (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+          (dropout): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (transformer_ffn_layers): ModuleList(
+        (0-8): 9 x FFNLayer(
+          (linear1): Linear(in_features=256, out_features=2048, bias=True)
+          (dropout): Dropout(p=0.0, inplace=False)
+          (linear2): Linear(in_features=2048, out_features=256, bias=True)
+          (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+      (decoder_norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+      (query_feat): Embedding(100, 256)
+      (query_embed): Embedding(100, 256)
+      (level_embed): Embedding(3, 256)
+      (input_proj): ModuleList(
+        (0-2): 3 x Sequential()
+      )
+      (class_embed): Linear(in_features=256, out_features=50, bias=True)
+      (mask_embed): MLP(
+        (layers): ModuleList(
+          (0-2): 3 x Linear(in_features=256, out_features=256, bias=True)
+        )
+      )
+    )
+  )
+  (criterion): Criterion SetCriterion
+      matcher: Matcher HungarianMatcher
+          cost_class: 2.0
+          cost_mask: 5.0
+          cost_dice: 5.0
+      losses: ['labels', 'masks']
+      weight_dict: {'loss_ce': 2.0, 'loss_mask': 5.0, 'loss_dice': 5.0, 'loss_ce_0': 2.0, 'loss_mask_0': 5.0, 'loss_dice_0': 5.0, 'loss_ce_1': 2.0, 'loss_mask_1': 5.0, 'loss_dice_1': 5.0, 'loss_ce_2': 2.0, 'loss_mask_2': 5.0, 'loss_dice_2': 5.0, 'loss_ce_3': 2.0, 'loss_mask_3': 5.0, 'loss_dice_3': 5.0, 'loss_ce_4': 2.0, 'loss_mask_4': 5.0, 'loss_dice_4': 5.0, 'loss_ce_5': 2.0, 'loss_mask_5': 5.0, 'loss_dice_5': 5.0, 'loss_ce_6': 2.0, 'loss_mask_6': 5.0, 'loss_dice_6': 5.0, 'loss_ce_7': 2.0, 'loss_mask_7': 5.0, 'loss_dice_7': 5.0, 'loss_ce_8': 2.0, 'loss_mask_8': 5.0, 'loss_dice_8': 5.0}
+      num_classes: 49
+      eos_coef: 0.1
+      num_points: 12544
+      oversample_ratio: 3.0
+      importance_sample_ratio: 0.75
+)
+[12/19 19:28:18] detectron2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from /root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3/model_final.pth ...
+[12/19 19:28:18] fvcore.common.checkpoint INFO: [Checkpointer] Loading from /root/code/qingyue_chen/Mask2Former/out/output_mask2former_new/fold3/model_final.pth ...
+[12/19 19:28:18] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/19 19:28:18] detectron2.data.datasets.coco INFO: Loaded 472 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold3/test.json
+[12/19 19:28:18] detectron2.data.build INFO: Distribution of instances among all 49 categories:
+[36m|   category    | #instances   |   category    | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:-------------:|:-------------|:-------------:|:-------------|
+|   Mast cell   | 3            |   Phagocyte   | 23           | Endothelial.. | 36           |
+|  Smear cell   | 279          | Mitotic fig.. | 23           | Degenerated.. | 261          |
+| Normal plas.. | 68           | Abnormal pl.. | 57           | Metastatic .. | 0            |
+|  Myeloblast   | 431          | Promyelocyte  | 106          |   Myelocyte   | 681          |
+| Metamyelocyte | 432          | Band neutro.. | 698          | Segmented n.. | 445          |
+| Hypersegmen.. | 0            | Dysplastic .. | 4            | Abnormal pr.. | 0            |
+| Eosinophili.. | 29           | Eosinophili.. | 18           | Eosinophili.. | 10           |
+| Eosinophili.. | 19           | Basophilic .. | 1            | Basophilic .. | 0            |
+| Basophilic .. | 3            | Basophilic .. | 2            | Abnormal eo.. | 1            |
+| Pronormoblast | 18           | Basophilic .. | 92           | Polychromat.. | 578          |
+| Orthochroma.. | 576          | Megaloblast.. | 2            | Megaloblast.. | 5            |
+| Megaloblast.. | 6            | Other dyspl.. | 8            |  Lymphoblast  | 192          |
+| Prolymphocyte | 9            | Mature lymp.. | 680          | Reactive ly.. | 9            |
+| Lymphoma cell | 16           |   Monoblast   | 55           |  Promonocyte  | 0            |
+| Mature mono.. | 124          | Abnormal mo.. | 0            | Megakaryobl.. | 0            |
+| Promegakary.. | 1            | Granular me.. | 9            | Platelet-pr.. | 7            |
+| Bare nucleu.. | 2            |               |              |               |              |
+|     total     | 6019         |               |              |               |              |[0m
+[12/19 19:28:18] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
+[12/19 19:28:18] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 19:28:18] detectron2.data.common INFO: Serializing 472 elements to byte tensors and concatenating them all ...
+[12/19 19:28:18] detectron2.data.common INFO: Serialized dataset takes 0.92 MiB
+[12/19 19:28:18] detectron2.evaluation.evaluator INFO: Start inference on 236 batches
+[12/19 19:28:39] detectron2.evaluation.evaluator INFO: Inference done 11/236. Dataloading: 0.0009 s/iter. Inference: 0.0730 s/iter. Eval: 1.5542 s/iter. Total: 1.6282 s/iter. ETA=0:06:06
+[12/19 19:28:44] detectron2.evaluation.evaluator INFO: Inference done 15/236. Dataloading: 0.0011 s/iter. Inference: 0.0704 s/iter. Eval: 1.4796 s/iter. Total: 1.5511 s/iter. ETA=0:05:42
+[12/19 19:28:50] detectron2.evaluation.evaluator INFO: Inference done 19/236. Dataloading: 0.0012 s/iter. Inference: 0.0698 s/iter. Eval: 1.4551 s/iter. Total: 1.5261 s/iter. ETA=0:05:31
+[12/19 19:28:56] detectron2.evaluation.evaluator INFO: Inference done 23/236. Dataloading: 0.0012 s/iter. Inference: 0.0686 s/iter. Eval: 1.4295 s/iter. Total: 1.4994 s/iter. ETA=0:05:19
+[12/19 19:29:02] detectron2.evaluation.evaluator INFO: Inference done 27/236. Dataloading: 0.0012 s/iter. Inference: 0.0683 s/iter. Eval: 1.4602 s/iter. Total: 1.5298 s/iter. ETA=0:05:19
+[12/19 19:29:09] detectron2.evaluation.evaluator INFO: Inference done 31/236. Dataloading: 0.0013 s/iter. Inference: 0.0684 s/iter. Eval: 1.4813 s/iter. Total: 1.5511 s/iter. ETA=0:05:17
+[12/19 19:29:16] detectron2.evaluation.evaluator INFO: Inference done 35/236. Dataloading: 0.0013 s/iter. Inference: 0.0686 s/iter. Eval: 1.5018 s/iter. Total: 1.5718 s/iter. ETA=0:05:15
+[12/19 19:29:22] detectron2.evaluation.evaluator INFO: Inference done 39/236. Dataloading: 0.0013 s/iter. Inference: 0.0683 s/iter. Eval: 1.4848 s/iter. Total: 1.5545 s/iter. ETA=0:05:06
+[12/19 19:29:28] detectron2.evaluation.evaluator INFO: Inference done 44/236. Dataloading: 0.0013 s/iter. Inference: 0.0677 s/iter. Eval: 1.4550 s/iter. Total: 1.5242 s/iter. ETA=0:04:52
+[12/19 19:29:34] detectron2.evaluation.evaluator INFO: Inference done 48/236. Dataloading: 0.0013 s/iter. Inference: 0.0672 s/iter. Eval: 1.4444 s/iter. Total: 1.5130 s/iter. ETA=0:04:44
+[12/19 19:29:41] detectron2.evaluation.evaluator INFO: Inference done 52/236. Dataloading: 0.0013 s/iter. Inference: 0.0672 s/iter. Eval: 1.4605 s/iter. Total: 1.5292 s/iter. ETA=0:04:41
+[12/19 19:29:46] detectron2.evaluation.evaluator INFO: Inference done 56/236. Dataloading: 0.0013 s/iter. Inference: 0.0669 s/iter. Eval: 1.4553 s/iter. Total: 1.5237 s/iter. ETA=0:04:34
+[12/19 19:29:53] detectron2.evaluation.evaluator INFO: Inference done 60/236. Dataloading: 0.0013 s/iter. Inference: 0.0668 s/iter. Eval: 1.4666 s/iter. Total: 1.5348 s/iter. ETA=0:04:30
+[12/19 19:30:00] detectron2.evaluation.evaluator INFO: Inference done 64/236. Dataloading: 0.0013 s/iter. Inference: 0.0668 s/iter. Eval: 1.4751 s/iter. Total: 1.5433 s/iter. ETA=0:04:25
+[12/19 19:30:06] detectron2.evaluation.evaluator INFO: Inference done 69/236. Dataloading: 0.0013 s/iter. Inference: 0.0661 s/iter. Eval: 1.4557 s/iter. Total: 1.5232 s/iter. ETA=0:04:14
+[12/19 19:30:12] detectron2.evaluation.evaluator INFO: Inference done 73/236. Dataloading: 0.0013 s/iter. Inference: 0.0660 s/iter. Eval: 1.4496 s/iter. Total: 1.5171 s/iter. ETA=0:04:07
+[12/19 19:30:19] detectron2.evaluation.evaluator INFO: Inference done 77/236. Dataloading: 0.0013 s/iter. Inference: 0.0659 s/iter. Eval: 1.4581 s/iter. Total: 1.5254 s/iter. ETA=0:04:02
+[12/19 19:30:24] detectron2.evaluation.evaluator INFO: Inference done 81/236. Dataloading: 0.0013 s/iter. Inference: 0.0656 s/iter. Eval: 1.4516 s/iter. Total: 1.5186 s/iter. ETA=0:03:55
+[12/19 19:30:30] detectron2.evaluation.evaluator INFO: Inference done 84/236. Dataloading: 0.0013 s/iter. Inference: 0.0657 s/iter. Eval: 1.4663 s/iter. Total: 1.5335 s/iter. ETA=0:03:53
+[12/19 19:30:36] detectron2.evaluation.evaluator INFO: Inference done 88/236. Dataloading: 0.0013 s/iter. Inference: 0.0654 s/iter. Eval: 1.4606 s/iter. Total: 1.5274 s/iter. ETA=0:03:46
+[12/19 19:30:41] detectron2.evaluation.evaluator INFO: Inference done 92/236. Dataloading: 0.0013 s/iter. Inference: 0.0652 s/iter. Eval: 1.4551 s/iter. Total: 1.5217 s/iter. ETA=0:03:39
+[12/19 19:30:48] detectron2.evaluation.evaluator INFO: Inference done 96/236. Dataloading: 0.0013 s/iter. Inference: 0.0651 s/iter. Eval: 1.4615 s/iter. Total: 1.5281 s/iter. ETA=0:03:33
+[12/19 19:30:53] detectron2.evaluation.evaluator INFO: Inference done 100/236. Dataloading: 0.0013 s/iter. Inference: 0.0649 s/iter. Eval: 1.4561 s/iter. Total: 1.5224 s/iter. ETA=0:03:27
+[12/19 19:31:00] detectron2.evaluation.evaluator INFO: Inference done 105/236. Dataloading: 0.0013 s/iter. Inference: 0.0646 s/iter. Eval: 1.4456 s/iter. Total: 1.5117 s/iter. ETA=0:03:18
+[12/19 19:31:06] detectron2.evaluation.evaluator INFO: Inference done 108/236. Dataloading: 0.0013 s/iter. Inference: 0.0647 s/iter. Eval: 1.4579 s/iter. Total: 1.5241 s/iter. ETA=0:03:15
+[12/19 19:31:11] detectron2.evaluation.evaluator INFO: Inference done 112/236. Dataloading: 0.0013 s/iter. Inference: 0.0646 s/iter. Eval: 1.4539 s/iter. Total: 1.5199 s/iter. ETA=0:03:08
+[12/19 19:31:18] detectron2.evaluation.evaluator INFO: Inference done 117/236. Dataloading: 0.0013 s/iter. Inference: 0.0643 s/iter. Eval: 1.4448 s/iter. Total: 1.5106 s/iter. ETA=0:02:59
+[12/19 19:31:25] detectron2.evaluation.evaluator INFO: Inference done 121/236. Dataloading: 0.0013 s/iter. Inference: 0.0643 s/iter. Eval: 1.4496 s/iter. Total: 1.5154 s/iter. ETA=0:02:54
+[12/19 19:31:31] detectron2.evaluation.evaluator INFO: Inference done 126/236. Dataloading: 0.0013 s/iter. Inference: 0.0641 s/iter. Eval: 1.4406 s/iter. Total: 1.5062 s/iter. ETA=0:02:45
+[12/19 19:31:37] detectron2.evaluation.evaluator INFO: Inference done 129/236. Dataloading: 0.0013 s/iter. Inference: 0.0642 s/iter. Eval: 1.4513 s/iter. Total: 1.5170 s/iter. ETA=0:02:42
+[12/19 19:31:42] detectron2.evaluation.evaluator INFO: Inference done 134/236. Dataloading: 0.0013 s/iter. Inference: 0.0639 s/iter. Eval: 1.4354 s/iter. Total: 1.5008 s/iter. ETA=0:02:33
+[12/19 19:31:48] detectron2.evaluation.evaluator INFO: Inference done 137/236. Dataloading: 0.0013 s/iter. Inference: 0.0640 s/iter. Eval: 1.4448 s/iter. Total: 1.5102 s/iter. ETA=0:02:29
+[12/19 19:31:54] detectron2.evaluation.evaluator INFO: Inference done 142/236. Dataloading: 0.0013 s/iter. Inference: 0.0637 s/iter. Eval: 1.4299 s/iter. Total: 1.4951 s/iter. ETA=0:02:20
+[12/19 19:31:59] detectron2.evaluation.evaluator INFO: Inference done 145/236. Dataloading: 0.0013 s/iter. Inference: 0.0638 s/iter. Eval: 1.4381 s/iter. Total: 1.5034 s/iter. ETA=0:02:16
+[12/19 19:32:06] detectron2.evaluation.evaluator INFO: Inference done 150/236. Dataloading: 0.0013 s/iter. Inference: 0.0637 s/iter. Eval: 1.4316 s/iter. Total: 1.4967 s/iter. ETA=0:02:08
+[12/19 19:32:11] detectron2.evaluation.evaluator INFO: Inference done 154/236. Dataloading: 0.0013 s/iter. Inference: 0.0636 s/iter. Eval: 1.4296 s/iter. Total: 1.4946 s/iter. ETA=0:02:02
+[12/19 19:32:17] detectron2.evaluation.evaluator INFO: Inference done 158/236. Dataloading: 0.0013 s/iter. Inference: 0.0636 s/iter. Eval: 1.4284 s/iter. Total: 1.4934 s/iter. ETA=0:01:56
+[12/19 19:32:23] detectron2.evaluation.evaluator INFO: Inference done 162/236. Dataloading: 0.0013 s/iter. Inference: 0.0635 s/iter. Eval: 1.4270 s/iter. Total: 1.4919 s/iter. ETA=0:01:50
+[12/19 19:32:29] detectron2.evaluation.evaluator INFO: Inference done 165/236. Dataloading: 0.0013 s/iter. Inference: 0.0636 s/iter. Eval: 1.4350 s/iter. Total: 1.5001 s/iter. ETA=0:01:46
+[12/19 19:32:35] detectron2.evaluation.evaluator INFO: Inference done 169/236. Dataloading: 0.0013 s/iter. Inference: 0.0636 s/iter. Eval: 1.4388 s/iter. Total: 1.5038 s/iter. ETA=0:01:40
+[12/19 19:32:42] detectron2.evaluation.evaluator INFO: Inference done 174/236. Dataloading: 0.0013 s/iter. Inference: 0.0634 s/iter. Eval: 1.4329 s/iter. Total: 1.4978 s/iter. ETA=0:01:32
+[12/19 19:32:47] detectron2.evaluation.evaluator INFO: Inference done 178/236. Dataloading: 0.0013 s/iter. Inference: 0.0633 s/iter. Eval: 1.4306 s/iter. Total: 1.4954 s/iter. ETA=0:01:26
+[12/19 19:32:53] detectron2.evaluation.evaluator INFO: Inference done 181/236. Dataloading: 0.0013 s/iter. Inference: 0.0634 s/iter. Eval: 1.4376 s/iter. Total: 1.5025 s/iter. ETA=0:01:22
+[12/19 19:33:00] detectron2.evaluation.evaluator INFO: Inference done 185/236. Dataloading: 0.0013 s/iter. Inference: 0.0634 s/iter. Eval: 1.4410 s/iter. Total: 1.5058 s/iter. ETA=0:01:16
+[12/19 19:33:06] detectron2.evaluation.evaluator INFO: Inference done 190/236. Dataloading: 0.0013 s/iter. Inference: 0.0633 s/iter. Eval: 1.4353 s/iter. Total: 1.5001 s/iter. ETA=0:01:09
+[12/19 19:33:12] detectron2.evaluation.evaluator INFO: Inference done 194/236. Dataloading: 0.0013 s/iter. Inference: 0.0633 s/iter. Eval: 1.4331 s/iter. Total: 1.4978 s/iter. ETA=0:01:02
+[12/19 19:33:18] detectron2.evaluation.evaluator INFO: Inference done 197/236. Dataloading: 0.0013 s/iter. Inference: 0.0633 s/iter. Eval: 1.4394 s/iter. Total: 1.5042 s/iter. ETA=0:00:58
+[12/19 19:33:24] detectron2.evaluation.evaluator INFO: Inference done 202/236. Dataloading: 0.0013 s/iter. Inference: 0.0632 s/iter. Eval: 1.4341 s/iter. Total: 1.4988 s/iter. ETA=0:00:50
+[12/19 19:33:29] detectron2.evaluation.evaluator INFO: Inference done 207/236. Dataloading: 0.0013 s/iter. Inference: 0.0630 s/iter. Eval: 1.4240 s/iter. Total: 1.4885 s/iter. ETA=0:00:43
+[12/19 19:33:36] detectron2.evaluation.evaluator INFO: Inference done 212/236. Dataloading: 0.0013 s/iter. Inference: 0.0630 s/iter. Eval: 1.4198 s/iter. Total: 1.4843 s/iter. ETA=0:00:35
+[12/19 19:33:42] detectron2.evaluation.evaluator INFO: Inference done 216/236. Dataloading: 0.0013 s/iter. Inference: 0.0629 s/iter. Eval: 1.4182 s/iter. Total: 1.4826 s/iter. ETA=0:00:29
+[12/19 19:33:47] detectron2.evaluation.evaluator INFO: Inference done 220/236. Dataloading: 0.0013 s/iter. Inference: 0.0629 s/iter. Eval: 1.4168 s/iter. Total: 1.4812 s/iter. ETA=0:00:23
+[12/19 19:33:53] detectron2.evaluation.evaluator INFO: Inference done 224/236. Dataloading: 0.0013 s/iter. Inference: 0.0628 s/iter. Eval: 1.4156 s/iter. Total: 1.4799 s/iter. ETA=0:00:17
+[12/19 19:33:59] detectron2.evaluation.evaluator INFO: Inference done 229/236. Dataloading: 0.0014 s/iter. Inference: 0.0628 s/iter. Eval: 1.4120 s/iter. Total: 1.4762 s/iter. ETA=0:00:10
+[12/19 19:34:06] detectron2.evaluation.evaluator INFO: Inference done 233/236. Dataloading: 0.0014 s/iter. Inference: 0.0628 s/iter. Eval: 1.4153 s/iter. Total: 1.4795 s/iter. ETA=0:00:04
+[12/19 19:34:11] detectron2.evaluation.evaluator INFO: Total inference time: 0:05:42.564617 (1.482964 s / iter per device, on 2 devices)
+[12/19 19:34:11] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:14 (0.062789 s / iter per device, on 2 devices)

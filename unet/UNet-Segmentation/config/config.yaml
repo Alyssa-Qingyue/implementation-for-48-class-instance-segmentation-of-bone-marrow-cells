@@ -1,0 +1,71 @@
+# Task
+task:
+  train: true
+  test: false
+
+#fold setting
+fold:
+  id: fold1          # 当前训练折（fold1 ~ fold5）
+  excel_path: "/root/data/骨髓细胞数据集/数据划分code/按病人划分5fold_整图.xlsx"  # 固定Excel路径
+
+# Model
+model:
+  ensemble: [                           # Ensemble of model list (default: None, example: ['unet', 'unet2plus', 'unet3plus'])
+    #'unet',
+    #'unet2plus',
+    #'unet3plus'
+  ]
+  name: 'unet'                          # Model name ('unet', 'unet2plus', 'unet3plus')
+  channels: 3                           # Number of input channels (3 or 1)
+  num_classes: 3                        # Number of output classes
+  backbone: 'resnet50'                          # Backbone architecture for encoder ('resnet18', 'resnet34', 'resnet50', 'resnet101', 'resnet152')
+  pretrained: '/root/qingyue_chen_forseg/unet/UNet-Segmentation/pretrain_weight/resnet50-11ad3fa6.pth'                        # Pretrained model path ('model/pretrained/...')
+  freeze_backbone: false                # Whether to freeze backbone weights
+  bias: false                           # Whether to use bias in convolutional layers
+  normalize: null                       # Normalization layer to use (default: `nn.BatchNorm2d`)
+  dropout: 0.0                          # Dropout probability
+  init_weights: true                    # Whether to initialize weights
+  deep_supervision: False               # Whether to use deep supervision
+  cgm: False                            # Whether to use CGM(Classification-Guided Module)
+ 
+# Augmentation
+augmentation:
+  channels: 3                           # Number of channels in image
+  resize: [512, 512]                    # Resize dimensions (default: None)
+  hflip: False                          # Whether to flip horizontally (default: False)
+  vflip: False                          # Whether to flip vertically (default: False)
+  rotate: 0.0                           # Rotation angle (default: 0.0)
+  saturation: 0.0                       # Saturation factor (default: 0.0)
+  brightness: 0.0                       # Brightness factor (default: 0.0)
+  factor: 1.0                           # Factor for brightness and saturation (default: 1.0)
+  p: 0.5                                # Probability of applying transformations (default: 0.5)
+
+# Dataset (从Excel读取)
+
+segmentation_dataset:
+  num_images: 0                         # 默认读取全部样本
+  augmentation: true                    # 训练集是否应用增强（验证集不应用）
+
+
+# DataLoader
+segmentation_dataLoader:
+  batch_size: 4
+  shuffle: true
+  num_workers: 4
+  pin_memory: true                   
+
+                          
+
+trainer:
+  device: 'cuda'                        # Device to run the model on ('cuda' or 'cpu')
+  loss_fn: 'CrossEntropyLoss'          # Loss function ('BCEWithLogitsLoss' or 'CrossEntropyLoss')
+  metrics_fn: 'dice'                    # Metrics function ('dice' or 'iou')
+  num_classes: 3                        # Number of classes
+  lr: 0.0001                            # Learning rate (default: 1e-4)
+  weight_decay: 0.0                     # Weight decay (default: 0.0)
+  mixed_precision: true                 # Whether to use mixed precision (default: False)
+  epochs: 100                           # Number of epochs (default: 100)
+  accumulation_step: 1                  # Number of steps to accumulate gradients (default: 1)
+  checkpoint_step: 10                   # Number of epochs to save checkpoint (default: 10)
+  early_stopping_patience: 10           # Number of epochs to wait before early stopping (default: 10)
+

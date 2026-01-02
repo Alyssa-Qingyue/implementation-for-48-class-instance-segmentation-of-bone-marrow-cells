@@ -1,0 +1,100 @@
+# 1) 继承官方 COCO instance-segmentation 的 base 配置
+_BASE_: "/root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/Base-COCO-InstanceSegmentation.yaml"
+
+MODEL:
+  # 2) 使用你自己的预训练权重（R101 对应的 Mask2Former 权重）
+  WEIGHTS: "/root/code/qingyue_chen/Mask2Former/configs/coco/instance-segmentation/model_final_eba159.pkl"
+
+  # 3) 指定使用 MaskFormer meta-architecture（你之前已经在用）
+  META_ARCHITECTURE: "MaskFormer"
+
+  # 4) backbone 改为 ResNet-101
+  RESNETS:
+    DEPTH: 101
+    # 其它字段（STEM_OUT_CHANNELS, OUT_FEATURES 等）沿用 base 即可
+
+  # 5) Mask2Former 头部配置（保持你原来的设置）
+  SEM_SEG_HEAD:
+    NAME: "MaskFormerHead"
+    IGNORE_VALUE: 255
+    NUM_CLASSES: 49          # 注意：保持与你的数据集类别数一致
+    LOSS_WEIGHT: 1.0
+    CONVS_DIM: 256
+    MASK_DIM: 256
+    NORM: "GN"
+    # pixel decoder
+    PIXEL_DECODER_NAME: "MSDeformAttnPixelDecoder"
+    IN_FEATURES: ["res2", "res3", "res4", "res5"]
+    DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES: ["res3", "res4", "res5"]
+    COMMON_STRIDE: 4
+    TRANSFORMER_ENC_LAYERS: 6
+
+  MASK_FORMER:
+    TRANSFORMER_DECODER_NAME: "MultiScaleMaskedTransformerDecoder"
+    TRANSFORMER_IN_FEATURE: "multi_scale_pixel_decoder"
+    DEEP_SUPERVISION: True
+    NO_OBJECT_WEIGHT: 0.1
+    CLASS_WEIGHT: 2.0
+    MASK_WEIGHT: 5.0
+    DICE_WEIGHT: 5.0
+    HIDDEN_DIM: 256
+    NUM_OBJECT_QUERIES: 100
+    NHEADS: 8
+    DROPOUT: 0.0
+    DIM_FEEDFORWARD: 2048
+    ENC_LAYERS: 0
+    PRE_NORM: False
+    ENFORCE_INPUT_PROJ: False
+    SIZE_DIVISIBILITY: 32
+    DEC_LAYERS: 10   # 9 decoder layers + 1 for auxiliary loss
+    TRAIN_NUM_POINTS: 12544
+    OVERSAMPLE_RATIO: 3.0
+    IMPORTANCE_SAMPLE_RATIO: 0.75
+    TEST:
+      SEMANTIC_ON: False
+      INSTANCE_ON: True
+      PANOPTIC_ON: False
+      OVERLAP_THRESHOLD: 0.8
+      OBJECT_MASK_THRESHOLD: 0.8
+    CLASS_WEIGHTS_PATH: "" 
+
+# 6) 五折中的 fold1 数据集
+DATASETS:
+  TRAIN: ("bonecell_train_fold4",)
+  TEST:  ("bonecell_val_fold4",)
+
+# 7) 训练超参数：batch size = 16，总共约 80 个 epoch
+SOLVER:
+  IMS_PER_BATCH: 16         # 总 batch size（2 张 GPU 时每卡 8）
+  BASE_LR: 0.0001           # 可沿用原值，如需更大学习率可以再调
+  MAX_ITER: 12000           # ≈ 80 epochs （2000 / 16 = 125 iter/epoch）
+  STEPS: (7500, 9000)       # 学习率衰减点，大约在 60% 和 90% epoch 时
+  WARMUP_FACTOR: 1.0
+  WARMUP_ITERS: 10
+  WEIGHT_DECAY: 0.05
+  OPTIMIZER: "ADAMW"
+  BACKBONE_MULTIPLIER: 0.1
+  CLIP_GRADIENTS:
+    ENABLED: True
+    CLIP_TYPE: "full_model"
+    CLIP_VALUE: 0.01
+    NORM_TYPE: 2.0
+  AMP:
+    ENABLED: True
+
+# 8) 其余基本保持不变；如需也可以在子配置里显式写 INPUT / TEST / DATALOADER
+# INPUT:
+#   IMAGE_SIZE: 1024
+#   MIN_SCALE: 0.1
+#   MAX_SCALE: 2.0
+#   FORMAT: "RGB"
+#   DATASET_MAPPER_NAME: "coco_instance_lsj"
+#
+# TEST:
+#   EVAL_PERIOD: 5000
+#
+# DATALOADER:
+#   FILTER_EMPTY_ANNOTATIONS: True
+#   NUM_WORKERS: 4
+#
+# VERSION: 2

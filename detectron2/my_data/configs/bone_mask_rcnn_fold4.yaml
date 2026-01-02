@@ -1,0 +1,20 @@
+_BASE_: "/root/code/qingyue_chen/detectron2/configs/COCO-InstanceSegmentation/mask_rcnn_R_101_FPN_3x.yaml"
+
+MODEL:
+  ROI_HEADS:
+    NUM_CLASSES: 49     # 你有49类
+SOLVER:
+  IMS_PER_BATCH: 16       # 两张4090各自4张图
+  BASE_LR: 0.00025
+  MAX_ITER: 18000        # 每折6000图非常合适
+  STEPS: []              # 不使用学习率下降
+DATALOADER:
+  NUM_WORKERS: 4
+DATASETS:
+  TRAIN: ("bonecell_train_fold4",)
+  TEST: ("bonecell_val_fold4",)
+  # torchrun --nproc_per_node=2 tools/train_net.py \
+  #  --config-file my_data/configs/bone_mask_rcnn_fold4.yaml \
+  #  OUTPUT_DIR /root/code/qingyue_chen/detectron2/output/fold4
+
+

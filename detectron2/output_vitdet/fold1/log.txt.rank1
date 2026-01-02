@@ -1,0 +1,1506 @@
+[12/27 21:13:11] detectron2 INFO: Rank of current process: 1. World size: 2
+[12/27 21:13:12] detectron2 INFO: Environment info:
+-------------------------------  -------------------------------------------------------------------------------------------
+sys.platform                     linux
+Python                           3.10.0 (default, Mar  3 2022, 09:58:08) [GCC 7.5.0]
+numpy                            2.1.2
+detectron2                       0.6 @/root/code/qingyue_chen/detectron2/detectron2
+Compiler                         GCC 11.4
+CUDA compiler                    CUDA 12.4
+detectron2 arch flags            8.9
+DETECTRON2_ENV_MODULE            <not set>
+PyTorch                          2.5.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch
+PyTorch debug build              False
+torch._C._GLIBCXX_USE_CXX11_ABI  False
+GPU available                    Yes
+GPU 0,1                          NVIDIA GeForce RTX 4090 (arch=8.9)
+Driver version                   550.127.05
+CUDA_HOME                        /usr/local/cuda-12.4
+Pillow                           11.3.0
+torchvision                      0.20.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torchvision
+torchvision arch flags           5.0, 6.0, 7.0, 7.5, 8.0, 8.6, 9.0
+fvcore                           0.1.5.post20221221
+iopath                           0.1.9
+cv2                              4.12.0
+-------------------------------  -------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 90.1  (built against CUDA 12.4)
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.5.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+[12/27 21:13:12] detectron2 INFO: Command line arguments: Namespace(config_file='/root/code/qingyue_chen/detectron2/my_data/configs/cascade_vitdet_fold1.py', resume=False, eval_only=False, num_gpus=2, num_machines=1, machine_rank=0, dist_url='tcp://127.0.0.1:49152', opts=[])
+[12/27 21:13:12] detectron2 INFO: Contents of args.config_file=/root/code/qingyue_chen/detectron2/my_data/configs/cascade_vitdet_fold1.py:
+[38;5;204mimport[39m[38;5;15m [39m[38;5;15msys[39m
+[38;5;15msys[39m[38;5;204m.[39m[38;5;15mpath[39m[38;5;204m.[39m[38;5;15mappend[39m[38;5;15m([39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/my_data[39m[38;5;186m"[39m[38;5;15m)[39m
+[38;5;204mimport[39m[38;5;15m [39m[38;5;15mdata_adjust[39m
+
+[38;5;204mfrom[39m[38;5;15m [39m[38;5;15mdetectron2[39m[38;5;15m.[39m[38;5;15mconfig[39m[38;5;15m [39m[38;5;204mimport[39m[38;5;15m [39m[38;5;15mLazyConfig[39m
+
+[38;5;15m_base_[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15mLazyConfig[39m[38;5;204m.[39m[38;5;15mload[39m[38;5;15m([39m
+[38;5;15m    [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/projects/ViTDet/configs/COCO/cascade_mask_rcnn_vitdet_b_100ep.py[39m[38;5;186m"[39m
+[38;5;15m)[39m
+
+[38;5;15mmodel[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mmodel[39m
+[38;5;15mdataloader[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mdataloader[39m
+[38;5;15moptimizer[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15moptimizer[39m
+[38;5;15mlr_multiplier[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mlr_multiplier[39m
+[38;5;15mtrain[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mtrain[39m
+
+[38;5;245m# dataset[39m
+[38;5;15mdataloader[39m[38;5;204m.[39m[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15mdataset[39m[38;5;204m.[39m[38;5;15mnames[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mbonecell_train_fold1[39m[38;5;186m"[39m
+[38;5;15mdataloader[39m[38;5;204m.[39m[38;5;15mtest[39m[38;5;204m.[39m[38;5;15mdataset[39m[38;5;204m.[39m[38;5;15mnames[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mbonecell_val_fold1[39m[38;5;186m"[39m
+
+[38;5;245m# classes[39m
+[38;5;15mmodel[39m[38;5;204m.[39m[38;5;15mroi_heads[39m[38;5;204m.[39m[38;5;15mnum_classes[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m49[39m
+
+[38;5;245m# 只保存权重路径，不传给 ViT 构造函数[39m
+[38;5;15mBACKBONE_INIT_CHECKPOINT[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m([39m
+[38;5;15m    [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/my_data/configs/model_final_435fa9.pkl[39m[38;5;186m"[39m
+[38;5;15m)[39m
+
+[38;5;245m# training[39m
+[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15mmax_iter[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m18000[39m
+[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15moutput_dir[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/output_vitdet/fold1[39m[38;5;186m"[39m
+
+[38;5;15mdataloader[39m[38;5;204m.[39m[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15mtotal_batch_size[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m12[39m
+[38;5;15moptimizer[39m[38;5;204m.[39m[38;5;15mlr[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m1e-4[39m
+
+[12/27 21:13:12] detectron2.utils.env INFO: Using a generated random seed 13910063
+[12/27 21:13:14] detectron2 INFO: Model:
+GeneralizedRCNN(
+  (backbone): SimpleFeaturePyramid(
+    (simfp_2): Sequential(
+      (0): ConvTranspose2d(768, 384, kernel_size=(2, 2), stride=(2, 2))
+      (1): LayerNorm()
+      (2): GELU(approximate='none')
+      (3): ConvTranspose2d(384, 192, kernel_size=(2, 2), stride=(2, 2))
+      (4): Conv2d(
+        192, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (5): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (simfp_3): Sequential(
+      (0): ConvTranspose2d(768, 384, kernel_size=(2, 2), stride=(2, 2))
+      (1): Conv2d(
+        384, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (simfp_4): Sequential(
+      (0): Conv2d(
+        768, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (simfp_5): Sequential(
+      (0): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+      (1): Conv2d(
+        768, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (net): ViT(
+      (patch_embed): PatchEmbed(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(16, 16))
+      )
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.009)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (2): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.018)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (3): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.027)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (4): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.036)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (5): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.045)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (6): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.055)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (7): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.064)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (8): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.073)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (9): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.082)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (10): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.091)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (11): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.100)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+    )
+    (top_block): LastLevelMaxPool()
+  )
+  (proposal_generator): RPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Sequential(
+        (conv0): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+          (activation): ReLU()
+        )
+        (conv1): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+          (activation): ReLU()
+        )
+      )
+      (objectness_logits): Conv2d(256, 3, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 12, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): CascadeROIHeads(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): ModuleList(
+      (0-2): 3 x FastRCNNConvFCHead(
+        (conv1): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (conv3): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (conv4): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (flatten): Flatten(start_dim=1, end_dim=-1)
+        (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+        (fc_relu1): ReLU()
+      )
+    )
+    (box_predictor): ModuleList(
+      (0-2): 3 x FastRCNNOutputLayers(
+        (cls_score): Linear(in_features=1024, out_features=50, bias=True)
+        (bbox_pred): Linear(in_features=1024, out_features=4, bias=True)
+      )
+    )
+    (mask_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(14, 14), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(14, 14), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(14, 14), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(14, 14), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (mask_head): MaskRCNNConvUpsampleHead(
+      (mask_fcn1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (mask_fcn2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (mask_fcn3): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (mask_fcn4): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (deconv): ConvTranspose2d(256, 256, kernel_size=(2, 2), stride=(2, 2))
+      (deconv_relu): ReLU()
+      (predictor): Conv2d(256, 49, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+)
+[12/27 21:13:14] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/27 21:13:14] detectron2.data.datasets.coco INFO: Loaded 1956 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/train.json
+[12/27 21:13:14] detectron2.data.build INFO: Removed 4 images with no usable annotations. 1952 images left.
+[12/27 21:13:14] detectron2.data.build INFO: Distribution of instances among all 49 categories:
+[36m|   category    | #instances   |   category    | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:-------------:|:-------------|:-------------:|:-------------|
+|   Mast cell   | 14           |   Phagocyte   | 100          | Endothelial.. | 59           |
+|  Smear cell   | 982          | Mitotic fig.. | 86           | Degenerated.. | 891          |
+| Normal plas.. | 288          | Abnormal pl.. | 490          | Metastatic .. | 8            |
+|  Myeloblast   | 974          | Promyelocyte  | 424          |   Myelocyte   | 2246         |
+| Metamyelocyte | 1373         | Band neutro.. | 2258         | Segmented n.. | 1563         |
+| Hypersegmen.. | 1            | Dysplastic .. | 61           | Abnormal pr.. | 273          |
+| Eosinophili.. | 115          | Eosinophili.. | 83           | Eosinophili.. | 54           |
+| Eosinophili.. | 89           | Basophilic .. | 11           | Basophilic .. | 5            |
+| Basophilic .. | 4            | Basophilic .. | 9            | Abnormal eo.. | 5            |
+| Pronormoblast | 91           | Basophilic .. | 364          | Polychromat.. | 2197         |
+| Orthochroma.. | 1961         | Megaloblast.. | 8            | Megaloblast.. | 48           |
+| Megaloblast.. | 51           | Other dyspl.. | 55           |  Lymphoblast  | 750          |
+| Prolymphocyte | 183          | Mature lymp.. | 2538         | Reactive ly.. | 73           |
+| Lymphoma cell | 173          |   Monoblast   | 208          |  Promonocyte  | 62           |
+| Mature mono.. | 489          | Abnormal mo.. | 1            | Megakaryobl.. | 7            |
+| Promegakary.. | 8            | Granular me.. | 23           | Platelet-pr.. | 19           |
+| Bare nucleu.. | 3            |               |              |               |              |
+|     total     | 21778        |               |              |               |              |[0m
+[12/27 21:13:14] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [RandomFlip(), ResizeScale(min_scale=0.1, max_scale=2.0, target_height=1024, target_width=1024), FixedSizeCrop(crop_size=[1024, 1024], pad=False)]
+[12/27 21:13:14] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/27 21:13:14] detectron2.data.common INFO: Serializing 1952 elements to byte tensors and concatenating them all ...
+[12/27 21:13:14] detectron2.data.common INFO: Serialized dataset takes 3.38 MiB
+[12/27 21:13:14] detectron2.data.build INFO: Making batched data loader with batch_size=6
+[12/27 21:13:14] detectron2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from detectron2://ImageNetPretrained/MAE/mae_pretrain_vit_base.pth?matching_heuristics=True ...
+[12/27 21:13:14] fvcore.common.checkpoint INFO: [Checkpointer] Loading from /root/.torch/iopath_cache/detectron2/ImageNetPretrained/MAE/mae_pretrain_vit_base.pth ...
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.4.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.4.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.5.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.5.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.2.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.2.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.0.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.0.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.2.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.2.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv2.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv2.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv3.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv3.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv4.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv4.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv2.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv2.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv3.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv3.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv4.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv4.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv2.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv2.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv3.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv3.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv4.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv4.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn1.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn1.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn2.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn2.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn3.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn3.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn4.norm.bias in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn4.norm.weight in model is torch.Size([256]).
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:13:14] detectron2.checkpoint.c2_model_loading INFO: Following weights matched with submodule backbone.net - Total num: 74
+[12/27 21:13:14] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
+[34mbackbone.net.blocks.0.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.1.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.10.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.11.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.2.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.3.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.4.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.5.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.6.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.7.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.8.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.9.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.simfp_2.0.{bias, weight}[0m
+[34mbackbone.simfp_2.1.{bias, weight}[0m
+[34mbackbone.simfp_2.3.{bias, weight}[0m
+[34mbackbone.simfp_2.4.norm.{bias, weight}[0m
+[34mbackbone.simfp_2.4.weight[0m
+[34mbackbone.simfp_2.5.norm.{bias, weight}[0m
+[34mbackbone.simfp_2.5.weight[0m
+[34mbackbone.simfp_3.0.{bias, weight}[0m
+[34mbackbone.simfp_3.1.norm.{bias, weight}[0m
+[34mbackbone.simfp_3.1.weight[0m
+[34mbackbone.simfp_3.2.norm.{bias, weight}[0m
+[34mbackbone.simfp_3.2.weight[0m
+[34mbackbone.simfp_4.0.norm.{bias, weight}[0m
+[34mbackbone.simfp_4.0.weight[0m
+[34mbackbone.simfp_4.1.norm.{bias, weight}[0m
+[34mbackbone.simfp_4.1.weight[0m
+[34mbackbone.simfp_5.1.norm.{bias, weight}[0m
+[34mbackbone.simfp_5.1.weight[0m
+[34mbackbone.simfp_5.2.norm.{bias, weight}[0m
+[34mbackbone.simfp_5.2.weight[0m
+[34mproposal_generator.rpn_head.anchor_deltas.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.conv0.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.conv1.{bias, weight}[0m
+[34mproposal_generator.rpn_head.objectness_logits.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv1.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv1.weight[0m
+[34mroi_heads.box_head.0.conv2.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv2.weight[0m
+[34mroi_heads.box_head.0.conv3.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv3.weight[0m
+[34mroi_heads.box_head.0.conv4.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv4.weight[0m
+[34mroi_heads.box_head.0.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv1.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv1.weight[0m
+[34mroi_heads.box_head.1.conv2.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv2.weight[0m
+[34mroi_heads.box_head.1.conv3.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv3.weight[0m
+[34mroi_heads.box_head.1.conv4.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv4.weight[0m
+[34mroi_heads.box_head.1.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv1.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv1.weight[0m
+[34mroi_heads.box_head.2.conv2.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv2.weight[0m
+[34mroi_heads.box_head.2.conv3.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv3.weight[0m
+[34mroi_heads.box_head.2.conv4.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv4.weight[0m
+[34mroi_heads.box_head.2.fc1.{bias, weight}[0m
+[34mroi_heads.box_predictor.0.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.0.cls_score.{bias, weight}[0m
+[34mroi_heads.box_predictor.1.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.1.cls_score.{bias, weight}[0m
+[34mroi_heads.box_predictor.2.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.2.cls_score.{bias, weight}[0m
+[34mroi_heads.mask_head.deconv.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn1.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn1.weight[0m
+[34mroi_heads.mask_head.mask_fcn2.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn2.weight[0m
+[34mroi_heads.mask_head.mask_fcn3.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn3.weight[0m
+[34mroi_heads.mask_head.mask_fcn4.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn4.weight[0m
+[34mroi_heads.mask_head.predictor.{bias, weight}[0m
+[12/27 21:13:14] fvcore.common.checkpoint WARNING: The checkpoint state_dict contains keys that are not used by the model:
+  [35mcls_token[0m
+  [35mnorm.{bias, weight}[0m
+[12/27 21:13:14] detectron2.engine.train_loop INFO: Starting training from iteration 0
+[12/27 21:13:18] detectron2.engine.train_loop ERROR: Exception during training:
+Traceback (most recent call last):
+  File "/root/code/qingyue_chen/detectron2/detectron2/engine/train_loop.py", line 152, in train
+    self.run_step()
+  File "/root/code/qingyue_chen/detectron2/detectron2/engine/train_loop.py", line 491, in run_step
+    loss_dict = self.model(data)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/code/qingyue_chen/detectron2/detectron2/modeling/meta_arch/rcnn.py", line 167, in forward
+    _, detector_losses = self.roi_heads(images, features, proposals, gt_instances)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/code/qingyue_chen/detectron2/detectron2/modeling/roi_heads/cascade_rcnn.py", line 144, in forward
+    losses = self._forward_box(features, proposals, targets)
+  File "/root/code/qingyue_chen/detectron2/detectron2/modeling/roi_heads/cascade_rcnn.py", line 174, in _forward_box
+    predictions = self._run_stage(features, proposals, k)
+  File "/root/code/qingyue_chen/detectron2/detectron2/modeling/roi_heads/cascade_rcnn.py", line 275, in _run_stage
+    box_features = self.box_head[stage](box_features)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/code/qingyue_chen/detectron2/detectron2/modeling/roi_heads/box_head.py", line 96, in forward
+    x = layer(x)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/code/qingyue_chen/detectron2/detectron2/layers/wrappers.py", line 146, in forward
+    x = self.norm(x)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/code/qingyue_chen/detectron2/detectron2/layers/batch_norm.py", line 352, in forward
+    x = self.weight[:, None, None] * x + self.bias[:, None, None]
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 122.00 MiB. GPU 1 has a total capacity of 47.50 GiB of which 98.69 MiB is free. Including non-PyTorch memory, this process has 47.40 GiB memory in use. Of the allocated memory 46.42 GiB is allocated by PyTorch, and 394.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[12/27 21:13:18] detectron2.engine.hooks INFO: Total training time: 0:00:03 (0:00:00 on hooks)
+[12/27 21:16:01] detectron2 INFO: Rank of current process: 1. World size: 2
+[12/27 21:16:02] detectron2 INFO: Environment info:
+-------------------------------  -------------------------------------------------------------------------------------------
+sys.platform                     linux
+Python                           3.10.0 (default, Mar  3 2022, 09:58:08) [GCC 7.5.0]
+numpy                            2.1.2
+detectron2                       0.6 @/root/code/qingyue_chen/detectron2/detectron2
+Compiler                         GCC 11.4
+CUDA compiler                    CUDA 12.4
+detectron2 arch flags            8.9
+DETECTRON2_ENV_MODULE            <not set>
+PyTorch                          2.5.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torch
+PyTorch debug build              False
+torch._C._GLIBCXX_USE_CXX11_ABI  False
+GPU available                    Yes
+GPU 0,1                          NVIDIA GeForce RTX 4090 (arch=8.9)
+Driver version                   550.127.05
+CUDA_HOME                        /usr/local/cuda-12.4
+Pillow                           11.3.0
+torchvision                      0.20.1+cu121 @/home/vipuser/miniconda3/envs/medsam/lib/python3.10/site-packages/torchvision
+torchvision arch flags           5.0, 6.0, 7.0, 7.5, 8.0, 8.6, 9.0
+fvcore                           0.1.5.post20221221
+iopath                           0.1.9
+cv2                              4.12.0
+-------------------------------  -------------------------------------------------------------------------------------------
+PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX512
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 90.1  (built against CUDA 12.4)
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.5.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+[12/27 21:16:02] detectron2 INFO: Command line arguments: Namespace(config_file='/root/code/qingyue_chen/detectron2/my_data/configs/cascade_vitdet_fold1.py', resume=False, eval_only=False, num_gpus=2, num_machines=1, machine_rank=0, dist_url='tcp://127.0.0.1:49152', opts=[])
+[12/27 21:16:02] detectron2 INFO: Contents of args.config_file=/root/code/qingyue_chen/detectron2/my_data/configs/cascade_vitdet_fold1.py:
+[38;5;204mimport[39m[38;5;15m [39m[38;5;15msys[39m
+[38;5;15msys[39m[38;5;204m.[39m[38;5;15mpath[39m[38;5;204m.[39m[38;5;15mappend[39m[38;5;15m([39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/my_data[39m[38;5;186m"[39m[38;5;15m)[39m
+[38;5;204mimport[39m[38;5;15m [39m[38;5;15mdata_adjust[39m
+
+[38;5;204mfrom[39m[38;5;15m [39m[38;5;15mdetectron2[39m[38;5;15m.[39m[38;5;15mconfig[39m[38;5;15m [39m[38;5;204mimport[39m[38;5;15m [39m[38;5;15mLazyConfig[39m
+
+[38;5;15m_base_[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15mLazyConfig[39m[38;5;204m.[39m[38;5;15mload[39m[38;5;15m([39m
+[38;5;15m    [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/projects/ViTDet/configs/COCO/cascade_mask_rcnn_vitdet_b_100ep.py[39m[38;5;186m"[39m
+[38;5;15m)[39m
+
+[38;5;15mmodel[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mmodel[39m
+[38;5;15mdataloader[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mdataloader[39m
+[38;5;15moptimizer[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15moptimizer[39m
+[38;5;15mlr_multiplier[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mlr_multiplier[39m
+[38;5;15mtrain[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m_base_[39m[38;5;204m.[39m[38;5;15mtrain[39m
+
+[38;5;245m# dataset[39m
+[38;5;15mdataloader[39m[38;5;204m.[39m[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15mdataset[39m[38;5;204m.[39m[38;5;15mnames[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mbonecell_train_fold1[39m[38;5;186m"[39m
+[38;5;15mdataloader[39m[38;5;204m.[39m[38;5;15mtest[39m[38;5;204m.[39m[38;5;15mdataset[39m[38;5;204m.[39m[38;5;15mnames[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186mbonecell_val_fold1[39m[38;5;186m"[39m
+
+[38;5;245m# classes[39m
+[38;5;15mmodel[39m[38;5;204m.[39m[38;5;15mroi_heads[39m[38;5;204m.[39m[38;5;15mnum_classes[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m49[39m
+
+[38;5;245m# 只保存权重路径，不传给 ViT 构造函数[39m
+[38;5;15mBACKBONE_INIT_CHECKPOINT[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;15m([39m
+[38;5;15m    [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/my_data/configs/model_final_435fa9.pkl[39m[38;5;186m"[39m
+[38;5;15m)[39m
+
+[38;5;245m# training[39m
+[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15mmax_iter[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m25000[39m
+[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15moutput_dir[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;186m"[39m[38;5;186m/root/code/qingyue_chen/detectron2/output_vitdet/fold1[39m[38;5;186m"[39m
+
+[38;5;15mdataloader[39m[38;5;204m.[39m[38;5;15mtrain[39m[38;5;204m.[39m[38;5;15mtotal_batch_size[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m8[39m
+[38;5;15moptimizer[39m[38;5;204m.[39m[38;5;15mlr[39m[38;5;15m [39m[38;5;204m=[39m[38;5;15m [39m[38;5;141m1e-4[39m
+
+[12/27 21:16:02] detectron2.utils.env INFO: Using a generated random seed 3914145
+[12/27 21:16:04] detectron2 INFO: Model:
+GeneralizedRCNN(
+  (backbone): SimpleFeaturePyramid(
+    (simfp_2): Sequential(
+      (0): ConvTranspose2d(768, 384, kernel_size=(2, 2), stride=(2, 2))
+      (1): LayerNorm()
+      (2): GELU(approximate='none')
+      (3): ConvTranspose2d(384, 192, kernel_size=(2, 2), stride=(2, 2))
+      (4): Conv2d(
+        192, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (5): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (simfp_3): Sequential(
+      (0): ConvTranspose2d(768, 384, kernel_size=(2, 2), stride=(2, 2))
+      (1): Conv2d(
+        384, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (simfp_4): Sequential(
+      (0): Conv2d(
+        768, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (simfp_5): Sequential(
+      (0): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+      (1): Conv2d(
+        768, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+      (2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+      )
+    )
+    (net): ViT(
+      (patch_embed): PatchEmbed(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(16, 16))
+      )
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.009)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (2): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.018)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (3): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.027)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (4): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.036)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (5): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.045)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (6): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.055)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (7): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.064)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (8): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.073)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (9): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.082)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (10): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.091)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (11): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (drop_path): DropPath(drop_prob=0.100)
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (drop1): Dropout(p=0.0, inplace=False)
+            (norm): Identity()
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop2): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+    )
+    (top_block): LastLevelMaxPool()
+  )
+  (proposal_generator): RPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Sequential(
+        (conv0): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+          (activation): ReLU()
+        )
+        (conv1): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+          (activation): ReLU()
+        )
+      )
+      (objectness_logits): Conv2d(256, 3, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 12, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): CascadeROIHeads(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): ModuleList(
+      (0-2): 3 x FastRCNNConvFCHead(
+        (conv1): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (conv2): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (conv3): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (conv4): Conv2d(
+          256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+          (norm): LayerNorm()
+          (activation): ReLU()
+        )
+        (flatten): Flatten(start_dim=1, end_dim=-1)
+        (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+        (fc_relu1): ReLU()
+      )
+    )
+    (box_predictor): ModuleList(
+      (0-2): 3 x FastRCNNOutputLayers(
+        (cls_score): Linear(in_features=1024, out_features=50, bias=True)
+        (bbox_pred): Linear(in_features=1024, out_features=4, bias=True)
+      )
+    )
+    (mask_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(14, 14), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(14, 14), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(14, 14), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(14, 14), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (mask_head): MaskRCNNConvUpsampleHead(
+      (mask_fcn1): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (mask_fcn2): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (mask_fcn3): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (mask_fcn4): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+        (norm): LayerNorm()
+        (activation): ReLU()
+      )
+      (deconv): ConvTranspose2d(256, 256, kernel_size=(2, 2), stride=(2, 2))
+      (deconv_relu): ReLU()
+      (predictor): Conv2d(256, 49, kernel_size=(1, 1), stride=(1, 1))
+    )
+  )
+)
+[12/27 21:16:04] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/27 21:16:04] detectron2.data.datasets.coco INFO: Loaded 1956 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/train.json
+[12/27 21:16:04] detectron2.data.build INFO: Removed 4 images with no usable annotations. 1952 images left.
+[12/27 21:16:04] detectron2.data.build INFO: Distribution of instances among all 49 categories:
+[36m|   category    | #instances   |   category    | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:-------------:|:-------------|:-------------:|:-------------|
+|   Mast cell   | 14           |   Phagocyte   | 100          | Endothelial.. | 59           |
+|  Smear cell   | 982          | Mitotic fig.. | 86           | Degenerated.. | 891          |
+| Normal plas.. | 288          | Abnormal pl.. | 490          | Metastatic .. | 8            |
+|  Myeloblast   | 974          | Promyelocyte  | 424          |   Myelocyte   | 2246         |
+| Metamyelocyte | 1373         | Band neutro.. | 2258         | Segmented n.. | 1563         |
+| Hypersegmen.. | 1            | Dysplastic .. | 61           | Abnormal pr.. | 273          |
+| Eosinophili.. | 115          | Eosinophili.. | 83           | Eosinophili.. | 54           |
+| Eosinophili.. | 89           | Basophilic .. | 11           | Basophilic .. | 5            |
+| Basophilic .. | 4            | Basophilic .. | 9            | Abnormal eo.. | 5            |
+| Pronormoblast | 91           | Basophilic .. | 364          | Polychromat.. | 2197         |
+| Orthochroma.. | 1961         | Megaloblast.. | 8            | Megaloblast.. | 48           |
+| Megaloblast.. | 51           | Other dyspl.. | 55           |  Lymphoblast  | 750          |
+| Prolymphocyte | 183          | Mature lymp.. | 2538         | Reactive ly.. | 73           |
+| Lymphoma cell | 173          |   Monoblast   | 208          |  Promonocyte  | 62           |
+| Mature mono.. | 489          | Abnormal mo.. | 1            | Megakaryobl.. | 7            |
+| Promegakary.. | 8            | Granular me.. | 23           | Platelet-pr.. | 19           |
+| Bare nucleu.. | 3            |               |              |               |              |
+|     total     | 21778        |               |              |               |              |[0m
+[12/27 21:16:04] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [RandomFlip(), ResizeScale(min_scale=0.1, max_scale=2.0, target_height=1024, target_width=1024), FixedSizeCrop(crop_size=[1024, 1024], pad=False)]
+[12/27 21:16:04] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/27 21:16:04] detectron2.data.common INFO: Serializing 1952 elements to byte tensors and concatenating them all ...
+[12/27 21:16:04] detectron2.data.common INFO: Serialized dataset takes 3.38 MiB
+[12/27 21:16:04] detectron2.data.build INFO: Making batched data loader with batch_size=4
+[12/27 21:16:04] detectron2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from detectron2://ImageNetPretrained/MAE/mae_pretrain_vit_base.pth?matching_heuristics=True ...
+[12/27 21:16:04] fvcore.common.checkpoint INFO: [Checkpointer] Loading from /root/.torch/iopath_cache/detectron2/ImageNetPretrained/MAE/mae_pretrain_vit_base.pth ...
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.4.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.4.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.5.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_2.5.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.2.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_3.2.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.0.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.0.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_4.1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.2.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of backbone.simfp_5.2.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv2.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv2.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv3.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv3.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv4.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.0.conv4.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv2.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv2.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv3.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv3.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv4.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.1.conv4.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv2.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv2.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv3.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv3.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv4.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.box_head.2.conv4.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn1.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn1.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn2.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn2.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn3.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn3.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.bias in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn4.norm.bias in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.bias will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: Shape of norm.weight in checkpoint is torch.Size([768]), while shape of roi_heads.mask_head.mask_fcn4.norm.weight in model is torch.Size([256]).
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading WARNING: norm.weight will not be loaded. Please double check and see if this is desired.
+[12/27 21:16:04] detectron2.checkpoint.c2_model_loading INFO: Following weights matched with submodule backbone.net - Total num: 74
+[12/27 21:16:04] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
+[34mbackbone.net.blocks.0.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.1.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.10.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.11.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.2.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.3.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.4.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.5.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.6.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.7.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.8.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.net.blocks.9.attn.{rel_pos_h, rel_pos_w}[0m
+[34mbackbone.simfp_2.0.{bias, weight}[0m
+[34mbackbone.simfp_2.1.{bias, weight}[0m
+[34mbackbone.simfp_2.3.{bias, weight}[0m
+[34mbackbone.simfp_2.4.norm.{bias, weight}[0m
+[34mbackbone.simfp_2.4.weight[0m
+[34mbackbone.simfp_2.5.norm.{bias, weight}[0m
+[34mbackbone.simfp_2.5.weight[0m
+[34mbackbone.simfp_3.0.{bias, weight}[0m
+[34mbackbone.simfp_3.1.norm.{bias, weight}[0m
+[34mbackbone.simfp_3.1.weight[0m
+[34mbackbone.simfp_3.2.norm.{bias, weight}[0m
+[34mbackbone.simfp_3.2.weight[0m
+[34mbackbone.simfp_4.0.norm.{bias, weight}[0m
+[34mbackbone.simfp_4.0.weight[0m
+[34mbackbone.simfp_4.1.norm.{bias, weight}[0m
+[34mbackbone.simfp_4.1.weight[0m
+[34mbackbone.simfp_5.1.norm.{bias, weight}[0m
+[34mbackbone.simfp_5.1.weight[0m
+[34mbackbone.simfp_5.2.norm.{bias, weight}[0m
+[34mbackbone.simfp_5.2.weight[0m
+[34mproposal_generator.rpn_head.anchor_deltas.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.conv0.{bias, weight}[0m
+[34mproposal_generator.rpn_head.conv.conv1.{bias, weight}[0m
+[34mproposal_generator.rpn_head.objectness_logits.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv1.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv1.weight[0m
+[34mroi_heads.box_head.0.conv2.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv2.weight[0m
+[34mroi_heads.box_head.0.conv3.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv3.weight[0m
+[34mroi_heads.box_head.0.conv4.norm.{bias, weight}[0m
+[34mroi_heads.box_head.0.conv4.weight[0m
+[34mroi_heads.box_head.0.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv1.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv1.weight[0m
+[34mroi_heads.box_head.1.conv2.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv2.weight[0m
+[34mroi_heads.box_head.1.conv3.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv3.weight[0m
+[34mroi_heads.box_head.1.conv4.norm.{bias, weight}[0m
+[34mroi_heads.box_head.1.conv4.weight[0m
+[34mroi_heads.box_head.1.fc1.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv1.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv1.weight[0m
+[34mroi_heads.box_head.2.conv2.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv2.weight[0m
+[34mroi_heads.box_head.2.conv3.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv3.weight[0m
+[34mroi_heads.box_head.2.conv4.norm.{bias, weight}[0m
+[34mroi_heads.box_head.2.conv4.weight[0m
+[34mroi_heads.box_head.2.fc1.{bias, weight}[0m
+[34mroi_heads.box_predictor.0.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.0.cls_score.{bias, weight}[0m
+[34mroi_heads.box_predictor.1.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.1.cls_score.{bias, weight}[0m
+[34mroi_heads.box_predictor.2.bbox_pred.{bias, weight}[0m
+[34mroi_heads.box_predictor.2.cls_score.{bias, weight}[0m
+[34mroi_heads.mask_head.deconv.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn1.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn1.weight[0m
+[34mroi_heads.mask_head.mask_fcn2.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn2.weight[0m
+[34mroi_heads.mask_head.mask_fcn3.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn3.weight[0m
+[34mroi_heads.mask_head.mask_fcn4.norm.{bias, weight}[0m
+[34mroi_heads.mask_head.mask_fcn4.weight[0m
+[34mroi_heads.mask_head.predictor.{bias, weight}[0m
+[12/27 21:16:04] fvcore.common.checkpoint WARNING: The checkpoint state_dict contains keys that are not used by the model:
+  [35mcls_token[0m
+  [35mnorm.{bias, weight}[0m
+[12/27 21:16:04] detectron2.engine.train_loop INFO: Starting training from iteration 0
+[12/27 22:20:39] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/27 22:20:39] detectron2.data.datasets.coco INFO: Loaded 510 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/test.json
+[12/27 22:20:39] detectron2.data.build INFO: Distribution of instances among all 49 categories:
+[36m|   category    | #instances   |   category    | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:-------------:|:-------------|:-------------:|:-------------|
+|   Mast cell   | 2            |   Phagocyte   | 17           | Endothelial.. | 5            |
+|  Smear cell   | 308          | Mitotic fig.. | 22           | Degenerated.. | 255          |
+| Normal plas.. | 68           | Abnormal pl.. | 98           | Metastatic .. | 0            |
+|  Myeloblast   | 165          | Promyelocyte  | 73           |   Myelocyte   | 557          |
+| Metamyelocyte | 340          | Band neutro.. | 530          | Segmented n.. | 355          |
+| Hypersegmen.. | 0            | Dysplastic .. | 15           | Abnormal pr.. | 0            |
+| Eosinophili.. | 37           | Eosinophili.. | 23           | Eosinophili.. | 19           |
+| Eosinophili.. | 21           | Basophilic .. | 3            | Basophilic .. | 1            |
+| Basophilic .. | 1            | Basophilic .. | 4            | Abnormal eo.. | 6            |
+| Pronormoblast | 21           | Basophilic .. | 95           | Polychromat.. | 472          |
+| Orthochroma.. | 467          | Megaloblast.. | 36           | Megaloblast.. | 28           |
+| Megaloblast.. | 18           | Other dyspl.. | 22           |  Lymphoblast  | 271          |
+| Prolymphocyte | 24           | Mature lymp.. | 705          | Reactive ly.. | 3            |
+| Lymphoma cell | 112          |   Monoblast   | 378          |  Promonocyte  | 44           |
+| Mature mono.. | 173          | Abnormal mo.. | 0            | Megakaryobl.. | 0            |
+| Promegakary.. | 3            | Granular me.. | 10           | Platelet-pr.. | 0            |
+| Bare nucleu.. | 2            |               |              |               |              |
+|     total     | 5809         |               |              |               |              |[0m
+[12/27 22:20:39] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(1024, 1024), max_size=1024)]
+[12/27 22:20:39] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/27 22:20:39] detectron2.data.common INFO: Serializing 510 elements to byte tensors and concatenating them all ...
+[12/27 22:20:39] detectron2.data.common INFO: Serialized dataset takes 0.90 MiB
+[12/27 22:20:39] detectron2.evaluation.evaluator INFO: Start inference on 255 batches
+[12/27 22:20:44] detectron2.evaluation.evaluator INFO: Inference done 11/255. Dataloading: 0.0009 s/iter. Inference: 0.1096 s/iter. Eval: 0.1659 s/iter. Total: 0.2765 s/iter. ETA=0:01:07
+[12/27 22:20:50] detectron2.evaluation.evaluator INFO: Inference done 29/255. Dataloading: 0.0010 s/iter. Inference: 0.1093 s/iter. Eval: 0.1820 s/iter. Total: 0.2925 s/iter. ETA=0:01:06
+[12/27 22:20:55] detectron2.evaluation.evaluator INFO: Inference done 42/255. Dataloading: 0.0010 s/iter. Inference: 0.1100 s/iter. Eval: 0.2157 s/iter. Total: 0.3268 s/iter. ETA=0:01:09
+[12/27 22:21:00] detectron2.evaluation.evaluator INFO: Inference done 59/255. Dataloading: 0.0010 s/iter. Inference: 0.1095 s/iter. Eval: 0.2084 s/iter. Total: 0.3190 s/iter. ETA=0:01:02
+[12/27 22:21:05] detectron2.evaluation.evaluator INFO: Inference done 74/255. Dataloading: 0.0010 s/iter. Inference: 0.1094 s/iter. Eval: 0.2117 s/iter. Total: 0.3222 s/iter. ETA=0:00:58
+[12/27 22:21:10] detectron2.evaluation.evaluator INFO: Inference done 91/255. Dataloading: 0.0011 s/iter. Inference: 0.1091 s/iter. Eval: 0.2087 s/iter. Total: 0.3189 s/iter. ETA=0:00:52
+[12/27 22:21:16] detectron2.evaluation.evaluator INFO: Inference done 107/255. Dataloading: 0.0011 s/iter. Inference: 0.1091 s/iter. Eval: 0.2136 s/iter. Total: 0.3238 s/iter. ETA=0:00:47
+[12/27 22:21:21] detectron2.evaluation.evaluator INFO: Inference done 123/255. Dataloading: 0.0011 s/iter. Inference: 0.1090 s/iter. Eval: 0.2127 s/iter. Total: 0.3229 s/iter. ETA=0:00:42
+[12/27 22:21:26] detectron2.evaluation.evaluator INFO: Inference done 137/255. Dataloading: 0.0011 s/iter. Inference: 0.1091 s/iter. Eval: 0.2172 s/iter. Total: 0.3274 s/iter. ETA=0:00:38
+[12/27 22:21:31] detectron2.evaluation.evaluator INFO: Inference done 149/255. Dataloading: 0.0011 s/iter. Inference: 0.1092 s/iter. Eval: 0.2250 s/iter. Total: 0.3354 s/iter. ETA=0:00:35
+[12/27 22:21:36] detectron2.evaluation.evaluator INFO: Inference done 163/255. Dataloading: 0.0011 s/iter. Inference: 0.1092 s/iter. Eval: 0.2273 s/iter. Total: 0.3376 s/iter. ETA=0:00:31
+[12/27 22:21:42] detectron2.evaluation.evaluator INFO: Inference done 180/255. Dataloading: 0.0011 s/iter. Inference: 0.1090 s/iter. Eval: 0.2254 s/iter. Total: 0.3356 s/iter. ETA=0:00:25
+[12/27 22:21:47] detectron2.evaluation.evaluator INFO: Inference done 193/255. Dataloading: 0.0011 s/iter. Inference: 0.1091 s/iter. Eval: 0.2293 s/iter. Total: 0.3396 s/iter. ETA=0:00:21
+[12/27 22:21:52] detectron2.evaluation.evaluator INFO: Inference done 209/255. Dataloading: 0.0011 s/iter. Inference: 0.1090 s/iter. Eval: 0.2285 s/iter. Total: 0.3386 s/iter. ETA=0:00:15
+[12/27 22:21:57] detectron2.evaluation.evaluator INFO: Inference done 225/255. Dataloading: 0.0011 s/iter. Inference: 0.1089 s/iter. Eval: 0.2268 s/iter. Total: 0.3368 s/iter. ETA=0:00:10
+[12/27 22:22:02] detectron2.evaluation.evaluator INFO: Inference done 240/255. Dataloading: 0.0011 s/iter. Inference: 0.1088 s/iter. Eval: 0.2268 s/iter. Total: 0.3368 s/iter. ETA=0:00:05
+[12/27 22:22:07] detectron2.evaluation.evaluator INFO: Inference done 254/255. Dataloading: 0.0011 s/iter. Inference: 0.1088 s/iter. Eval: 0.2284 s/iter. Total: 0.3384 s/iter. ETA=0:00:00
+[12/27 22:22:08] detectron2.evaluation.evaluator INFO: Total inference time: 0:01:24.865888 (0.339464 s / iter per device, on 2 devices)
+[12/27 22:22:08] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:27 (0.108786 s / iter per device, on 2 devices)
+[12/27 23:26:42] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/27 23:26:42] detectron2.data.datasets.coco INFO: Loaded 510 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/test.json
+[12/27 23:26:42] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(1024, 1024), max_size=1024)]
+[12/27 23:26:42] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/27 23:26:42] detectron2.data.common INFO: Serializing 510 elements to byte tensors and concatenating them all ...
+[12/27 23:26:42] detectron2.data.common INFO: Serialized dataset takes 0.90 MiB
+[12/27 23:26:42] detectron2.evaluation.evaluator INFO: Start inference on 255 batches
+[12/27 23:26:47] detectron2.evaluation.evaluator INFO: Inference done 11/255. Dataloading: 0.0009 s/iter. Inference: 0.1070 s/iter. Eval: 0.1640 s/iter. Total: 0.2720 s/iter. ETA=0:01:06
+[12/27 23:26:52] detectron2.evaluation.evaluator INFO: Inference done 29/255. Dataloading: 0.0010 s/iter. Inference: 0.1075 s/iter. Eval: 0.1758 s/iter. Total: 0.2843 s/iter. ETA=0:01:04
+[12/27 23:26:57] detectron2.evaluation.evaluator INFO: Inference done 43/255. Dataloading: 0.0010 s/iter. Inference: 0.1083 s/iter. Eval: 0.2024 s/iter. Total: 0.3118 s/iter. ETA=0:01:06
+[12/27 23:27:02] detectron2.evaluation.evaluator INFO: Inference done 60/255. Dataloading: 0.0010 s/iter. Inference: 0.1082 s/iter. Eval: 0.2059 s/iter. Total: 0.3153 s/iter. ETA=0:01:01
+[12/27 23:27:08] detectron2.evaluation.evaluator INFO: Inference done 78/255. Dataloading: 0.0011 s/iter. Inference: 0.1079 s/iter. Eval: 0.1999 s/iter. Total: 0.3089 s/iter. ETA=0:00:54
+[12/27 23:27:13] detectron2.evaluation.evaluator INFO: Inference done 94/255. Dataloading: 0.0011 s/iter. Inference: 0.1079 s/iter. Eval: 0.2007 s/iter. Total: 0.3097 s/iter. ETA=0:00:49
+[12/27 23:27:18] detectron2.evaluation.evaluator INFO: Inference done 108/255. Dataloading: 0.0011 s/iter. Inference: 0.1080 s/iter. Eval: 0.2088 s/iter. Total: 0.3180 s/iter. ETA=0:00:46
+[12/27 23:27:23] detectron2.evaluation.evaluator INFO: Inference done 126/255. Dataloading: 0.0011 s/iter. Inference: 0.1078 s/iter. Eval: 0.2039 s/iter. Total: 0.3129 s/iter. ETA=0:00:40
+[12/27 23:27:28] detectron2.evaluation.evaluator INFO: Inference done 140/255. Dataloading: 0.0011 s/iter. Inference: 0.1079 s/iter. Eval: 0.2104 s/iter. Total: 0.3195 s/iter. ETA=0:00:36
+[12/27 23:27:33] detectron2.evaluation.evaluator INFO: Inference done 153/255. Dataloading: 0.0011 s/iter. Inference: 0.1081 s/iter. Eval: 0.2172 s/iter. Total: 0.3265 s/iter. ETA=0:00:33
+[12/27 23:27:39] detectron2.evaluation.evaluator INFO: Inference done 170/255. Dataloading: 0.0011 s/iter. Inference: 0.1080 s/iter. Eval: 0.2156 s/iter. Total: 0.3247 s/iter. ETA=0:00:27
+[12/27 23:27:44] detectron2.evaluation.evaluator INFO: Inference done 188/255. Dataloading: 0.0011 s/iter. Inference: 0.1079 s/iter. Eval: 0.2135 s/iter. Total: 0.3226 s/iter. ETA=0:00:21
+[12/27 23:27:49] detectron2.evaluation.evaluator INFO: Inference done 200/255. Dataloading: 0.0011 s/iter. Inference: 0.1081 s/iter. Eval: 0.2197 s/iter. Total: 0.3289 s/iter. ETA=0:00:18
+[12/27 23:27:55] detectron2.evaluation.evaluator INFO: Inference done 219/255. Dataloading: 0.0011 s/iter. Inference: 0.1080 s/iter. Eval: 0.2175 s/iter. Total: 0.3266 s/iter. ETA=0:00:11
+[12/27 23:28:00] detectron2.evaluation.evaluator INFO: Inference done 237/255. Dataloading: 0.0011 s/iter. Inference: 0.1079 s/iter. Eval: 0.2150 s/iter. Total: 0.3241 s/iter. ETA=0:00:05
+[12/27 23:28:05] detectron2.evaluation.evaluator INFO: Inference done 253/255. Dataloading: 0.0011 s/iter. Inference: 0.1079 s/iter. Eval: 0.2149 s/iter. Total: 0.3239 s/iter. ETA=0:00:00
+[12/27 23:28:06] detectron2.evaluation.evaluator INFO: Total inference time: 0:01:21.273056 (0.325092 s / iter per device, on 2 devices)
+[12/27 23:28:06] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:26 (0.107847 s / iter per device, on 2 devices)
+[12/28 00:32:39] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/28 00:32:39] detectron2.data.datasets.coco INFO: Loaded 510 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/test.json
+[12/28 00:32:39] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(1024, 1024), max_size=1024)]
+[12/28 00:32:39] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/28 00:32:39] detectron2.data.common INFO: Serializing 510 elements to byte tensors and concatenating them all ...
+[12/28 00:32:39] detectron2.data.common INFO: Serialized dataset takes 0.90 MiB
+[12/28 00:32:39] detectron2.evaluation.evaluator INFO: Start inference on 255 batches
+[12/28 00:32:44] detectron2.evaluation.evaluator INFO: Inference done 11/255. Dataloading: 0.0009 s/iter. Inference: 0.1062 s/iter. Eval: 0.1510 s/iter. Total: 0.2581 s/iter. ETA=0:01:02
+[12/28 00:32:49] detectron2.evaluation.evaluator INFO: Inference done 30/255. Dataloading: 0.0011 s/iter. Inference: 0.1062 s/iter. Eval: 0.1575 s/iter. Total: 0.2649 s/iter. ETA=0:00:59
+[12/28 00:32:54] detectron2.evaluation.evaluator INFO: Inference done 45/255. Dataloading: 0.0010 s/iter. Inference: 0.1068 s/iter. Eval: 0.1835 s/iter. Total: 0.2915 s/iter. ETA=0:01:01
+[12/28 00:32:59] detectron2.evaluation.evaluator INFO: Inference done 63/255. Dataloading: 0.0010 s/iter. Inference: 0.1068 s/iter. Eval: 0.1808 s/iter. Total: 0.2887 s/iter. ETA=0:00:55
+[12/28 00:33:05] detectron2.evaluation.evaluator INFO: Inference done 82/255. Dataloading: 0.0011 s/iter. Inference: 0.1067 s/iter. Eval: 0.1777 s/iter. Total: 0.2855 s/iter. ETA=0:00:49
+[12/28 00:33:10] detectron2.evaluation.evaluator INFO: Inference done 100/255. Dataloading: 0.0011 s/iter. Inference: 0.1066 s/iter. Eval: 0.1778 s/iter. Total: 0.2855 s/iter. ETA=0:00:44
+[12/28 00:33:15] detectron2.evaluation.evaluator INFO: Inference done 116/255. Dataloading: 0.0011 s/iter. Inference: 0.1067 s/iter. Eval: 0.1847 s/iter. Total: 0.2925 s/iter. ETA=0:00:40
+[12/28 00:33:20] detectron2.evaluation.evaluator INFO: Inference done 134/255. Dataloading: 0.0011 s/iter. Inference: 0.1067 s/iter. Eval: 0.1841 s/iter. Total: 0.2920 s/iter. ETA=0:00:35
+[12/28 00:33:26] detectron2.evaluation.evaluator INFO: Inference done 149/255. Dataloading: 0.0011 s/iter. Inference: 0.1069 s/iter. Eval: 0.1912 s/iter. Total: 0.2993 s/iter. ETA=0:00:31
+[12/28 00:33:31] detectron2.evaluation.evaluator INFO: Inference done 166/255. Dataloading: 0.0011 s/iter. Inference: 0.1069 s/iter. Eval: 0.1920 s/iter. Total: 0.3001 s/iter. ETA=0:00:26
+[12/28 00:33:36] detectron2.evaluation.evaluator INFO: Inference done 185/255. Dataloading: 0.0011 s/iter. Inference: 0.1069 s/iter. Eval: 0.1899 s/iter. Total: 0.2979 s/iter. ETA=0:00:20
+[12/28 00:33:41] detectron2.evaluation.evaluator INFO: Inference done 198/255. Dataloading: 0.0011 s/iter. Inference: 0.1070 s/iter. Eval: 0.1963 s/iter. Total: 0.3045 s/iter. ETA=0:00:17
+[12/28 00:33:46] detectron2.evaluation.evaluator INFO: Inference done 217/255. Dataloading: 0.0011 s/iter. Inference: 0.1069 s/iter. Eval: 0.1931 s/iter. Total: 0.3012 s/iter. ETA=0:00:11
+[12/28 00:33:52] detectron2.evaluation.evaluator INFO: Inference done 235/255. Dataloading: 0.0011 s/iter. Inference: 0.1069 s/iter. Eval: 0.1923 s/iter. Total: 0.3003 s/iter. ETA=0:00:06
+[12/28 00:33:57] detectron2.evaluation.evaluator INFO: Inference done 251/255. Dataloading: 0.0011 s/iter. Inference: 0.1070 s/iter. Eval: 0.1958 s/iter. Total: 0.3039 s/iter. ETA=0:00:01
+[12/28 00:33:59] detectron2.evaluation.evaluator INFO: Total inference time: 0:01:16.033481 (0.304134 s / iter per device, on 2 devices)
+[12/28 00:33:59] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:26 (0.106951 s / iter per device, on 2 devices)
+[12/28 01:38:29] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/28 01:38:29] detectron2.data.datasets.coco INFO: Loaded 510 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/test.json
+[12/28 01:38:29] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(1024, 1024), max_size=1024)]
+[12/28 01:38:29] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/28 01:38:29] detectron2.data.common INFO: Serializing 510 elements to byte tensors and concatenating them all ...
+[12/28 01:38:29] detectron2.data.common INFO: Serialized dataset takes 0.90 MiB
+[12/28 01:38:29] detectron2.evaluation.evaluator INFO: Start inference on 255 batches
+[12/28 01:38:34] detectron2.evaluation.evaluator INFO: Inference done 11/255. Dataloading: 0.0008 s/iter. Inference: 0.1062 s/iter. Eval: 0.1613 s/iter. Total: 0.2684 s/iter. ETA=0:01:05
+[12/28 01:38:39] detectron2.evaluation.evaluator INFO: Inference done 29/255. Dataloading: 0.0010 s/iter. Inference: 0.1066 s/iter. Eval: 0.1748 s/iter. Total: 0.2825 s/iter. ETA=0:01:03
+[12/28 01:38:45] detectron2.evaluation.evaluator INFO: Inference done 44/255. Dataloading: 0.0010 s/iter. Inference: 0.1073 s/iter. Eval: 0.1987 s/iter. Total: 0.3070 s/iter. ETA=0:01:04
+[12/28 01:38:50] detectron2.evaluation.evaluator INFO: Inference done 60/255. Dataloading: 0.0010 s/iter. Inference: 0.1073 s/iter. Eval: 0.2027 s/iter. Total: 0.3111 s/iter. ETA=0:01:00
+[12/28 01:38:55] detectron2.evaluation.evaluator INFO: Inference done 79/255. Dataloading: 0.0010 s/iter. Inference: 0.1072 s/iter. Eval: 0.1975 s/iter. Total: 0.3057 s/iter. ETA=0:00:53
+[12/28 01:39:01] detectron2.evaluation.evaluator INFO: Inference done 98/255. Dataloading: 0.0010 s/iter. Inference: 0.1070 s/iter. Eval: 0.1927 s/iter. Total: 0.3008 s/iter. ETA=0:00:47
+[12/28 01:39:06] detectron2.evaluation.evaluator INFO: Inference done 112/255. Dataloading: 0.0010 s/iter. Inference: 0.1074 s/iter. Eval: 0.2036 s/iter. Total: 0.3120 s/iter. ETA=0:00:44
+[12/28 01:39:11] detectron2.evaluation.evaluator INFO: Inference done 131/255. Dataloading: 0.0010 s/iter. Inference: 0.1072 s/iter. Eval: 0.1966 s/iter. Total: 0.3049 s/iter. ETA=0:00:37
+[12/28 01:39:16] detectron2.evaluation.evaluator INFO: Inference done 143/255. Dataloading: 0.0011 s/iter. Inference: 0.1075 s/iter. Eval: 0.2061 s/iter. Total: 0.3147 s/iter. ETA=0:00:35
+[12/28 01:39:21] detectron2.evaluation.evaluator INFO: Inference done 156/255. Dataloading: 0.0011 s/iter. Inference: 0.1076 s/iter. Eval: 0.2143 s/iter. Total: 0.3231 s/iter. ETA=0:00:31
+[12/28 01:39:26] detectron2.evaluation.evaluator INFO: Inference done 172/255. Dataloading: 0.0011 s/iter. Inference: 0.1076 s/iter. Eval: 0.2138 s/iter. Total: 0.3225 s/iter. ETA=0:00:26
+[12/28 01:39:31] detectron2.evaluation.evaluator INFO: Inference done 188/255. Dataloading: 0.0011 s/iter. Inference: 0.1075 s/iter. Eval: 0.2134 s/iter. Total: 0.3220 s/iter. ETA=0:00:21
+[12/28 01:39:37] detectron2.evaluation.evaluator INFO: Inference done 199/255. Dataloading: 0.0011 s/iter. Inference: 0.1077 s/iter. Eval: 0.2215 s/iter. Total: 0.3304 s/iter. ETA=0:00:18
+[12/28 01:39:42] detectron2.evaluation.evaluator INFO: Inference done 217/255. Dataloading: 0.0011 s/iter. Inference: 0.1076 s/iter. Eval: 0.2178 s/iter. Total: 0.3265 s/iter. ETA=0:00:12
+[12/28 01:39:47] detectron2.evaluation.evaluator INFO: Inference done 235/255. Dataloading: 0.0011 s/iter. Inference: 0.1075 s/iter. Eval: 0.2151 s/iter. Total: 0.3237 s/iter. ETA=0:00:06
+[12/28 01:39:52] detectron2.evaluation.evaluator INFO: Inference done 249/255. Dataloading: 0.0011 s/iter. Inference: 0.1075 s/iter. Eval: 0.2182 s/iter. Total: 0.3268 s/iter. ETA=0:00:01
+[12/28 01:39:55] detectron2.evaluation.evaluator INFO: Total inference time: 0:01:22.040014 (0.328160 s / iter per device, on 2 devices)
+[12/28 01:39:55] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:26 (0.107504 s / iter per device, on 2 devices)
+[12/28 02:44:24] detectron2.engine.hooks INFO: Overall training speed: 24998 iterations in 5:22:22 (0.7738 s / it)
+[12/28 02:44:24] detectron2.engine.hooks INFO: Total training time: 5:28:15 (0:05:52 on hooks)
+[12/28 02:44:24] detectron2.data.datasets.coco WARNING: 
+Category ids in annotations are not in [1, #categories]! We'll apply a mapping for you.
+
+[12/28 02:44:24] detectron2.data.datasets.coco INFO: Loaded 510 images in COCO format from /root/code/qingyue_chen/detectron2/my_data/five_folds/fold1/test.json
+[12/28 02:44:24] detectron2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(1024, 1024), max_size=1024)]
+[12/28 02:44:24] detectron2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/28 02:44:24] detectron2.data.common INFO: Serializing 510 elements to byte tensors and concatenating them all ...
+[12/28 02:44:24] detectron2.data.common INFO: Serialized dataset takes 0.90 MiB
+[12/28 02:44:24] detectron2.evaluation.evaluator INFO: Start inference on 255 batches
+[12/28 02:44:29] detectron2.evaluation.evaluator INFO: Inference done 11/255. Dataloading: 0.0008 s/iter. Inference: 0.1082 s/iter. Eval: 0.1612 s/iter. Total: 0.2702 s/iter. ETA=0:01:05
+[12/28 02:44:34] detectron2.evaluation.evaluator INFO: Inference done 30/255. Dataloading: 0.0010 s/iter. Inference: 0.1069 s/iter. Eval: 0.1581 s/iter. Total: 0.2662 s/iter. ETA=0:00:59
+[12/28 02:44:39] detectron2.evaluation.evaluator INFO: Inference done 48/255. Dataloading: 0.0010 s/iter. Inference: 0.1068 s/iter. Eval: 0.1666 s/iter. Total: 0.2744 s/iter. ETA=0:00:56
+[12/28 02:44:44] detectron2.evaluation.evaluator INFO: Inference done 66/255. Dataloading: 0.0010 s/iter. Inference: 0.1066 s/iter. Eval: 0.1678 s/iter. Total: 0.2755 s/iter. ETA=0:00:52
+[12/28 02:44:50] detectron2.evaluation.evaluator INFO: Inference done 85/255. Dataloading: 0.0010 s/iter. Inference: 0.1065 s/iter. Eval: 0.1674 s/iter. Total: 0.2750 s/iter. ETA=0:00:46
+[12/28 02:44:55] detectron2.evaluation.evaluator INFO: Inference done 104/255. Dataloading: 0.0010 s/iter. Inference: 0.1064 s/iter. Eval: 0.1688 s/iter. Total: 0.2763 s/iter. ETA=0:00:41
+[12/28 02:45:00] detectron2.evaluation.evaluator INFO: Inference done 123/255. Dataloading: 0.0011 s/iter. Inference: 0.1065 s/iter. Eval: 0.1703 s/iter. Total: 0.2779 s/iter. ETA=0:00:36
+[12/28 02:45:06] detectron2.evaluation.evaluator INFO: Inference done 140/255. Dataloading: 0.0011 s/iter. Inference: 0.1065 s/iter. Eval: 0.1729 s/iter. Total: 0.2806 s/iter. ETA=0:00:32
+[12/28 02:45:11] detectron2.evaluation.evaluator INFO: Inference done 155/255. Dataloading: 0.0011 s/iter. Inference: 0.1067 s/iter. Eval: 0.1783 s/iter. Total: 0.2861 s/iter. ETA=0:00:28
+[12/28 02:45:16] detectron2.evaluation.evaluator INFO: Inference done 174/255. Dataloading: 0.0011 s/iter. Inference: 0.1066 s/iter. Eval: 0.1762 s/iter. Total: 0.2839 s/iter. ETA=0:00:22
+[12/28 02:45:21] detectron2.evaluation.evaluator INFO: Inference done 191/255. Dataloading: 0.0011 s/iter. Inference: 0.1065 s/iter. Eval: 0.1772 s/iter. Total: 0.2848 s/iter. ETA=0:00:18
+[12/28 02:45:26] detectron2.evaluation.evaluator INFO: Inference done 208/255. Dataloading: 0.0011 s/iter. Inference: 0.1065 s/iter. Eval: 0.1789 s/iter. Total: 0.2865 s/iter. ETA=0:00:13
+[12/28 02:45:31] detectron2.evaluation.evaluator INFO: Inference done 227/255. Dataloading: 0.0011 s/iter. Inference: 0.1064 s/iter. Eval: 0.1781 s/iter. Total: 0.2857 s/iter. ETA=0:00:07
+[12/28 02:45:37] detectron2.evaluation.evaluator INFO: Inference done 245/255. Dataloading: 0.0011 s/iter. Inference: 0.1065 s/iter. Eval: 0.1797 s/iter. Total: 0.2873 s/iter. ETA=0:00:02
+[12/28 02:45:40] detectron2.evaluation.evaluator INFO: Total inference time: 0:01:12.024078 (0.288096 s / iter per device, on 2 devices)
+[12/28 02:45:40] detectron2.evaluation.evaluator INFO: Total inference pure compute time: 0:00:26 (0.106421 s / iter per device, on 2 devices)

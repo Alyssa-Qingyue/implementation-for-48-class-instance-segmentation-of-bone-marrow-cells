@@ -1,0 +1,42 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.env
+
+# ===== IDE / OS =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ===== Deep Learning =====
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+
+# ===== Logs & outputs =====
+logs/
+output/
+outputs/
+runs/
+wandb/
+
+# ===== Datasets (IMPORTANT) =====
+data/
+dataset/
+datasets/
+
+# ===== Cache =====
+.cache/
+torch_cache/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== Temporary =====
+tmp/
+temp/
